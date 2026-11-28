@@ -1,0 +1,31 @@
+/* Inkooplijst */
+.shopping-page .shopping-muted { color: var(--ink-600); }
+.shopping-page .shopping-stats { margin-bottom: 20px; }
+.shopping-page .shopping-add { margin-bottom: 20px; }
+.shopping-page .shopping-add h2,
+.shopping-page .shopping-suggest h2,
+.shopping-page .shopping-list h2 { margin-top: 0; }
+.shopping-page .shopping-add-form { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 14px; align-items: end; }
+.shopping-page .shopping-add-form .form-group { margin: 0; }
+.shopping-page .shopping-suggest { margin-bottom: 20px; }
+.shopping-page .shopping-suggest-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+}
+.shopping-page .shopping-suggest-row:last-child { border-bottom: none; }
+.shopping-page .shopping-suggest-row small { display: block; }
+.shopping-page .shopping-qty-form { display: flex; gap: 6px; align-items: center; }
+.shopping-page .shopping-qty-form .form-control { width: 90px; }
+.shopping-page .shopping-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.shopping-page .shopping-actions form { margin: 0; }
+.shopping-page .shopping-bought td { color: var(--ink-400); text-decoration: line-through; }
+.shopping-page .shopping-bought td:last-child,
+.shopping-page .shopping-bought td:nth-child(2) { text-decoration: none; }
+.shopping-page .shopping-clear { margin-top: 14px; }
+@media (max-width: 760px) {
+    .shopping-page .shopping-add-form { grid-template-columns: 1fr; }
+}

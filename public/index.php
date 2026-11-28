@@ -22,6 +22,7 @@ use App\Controllers\TrackController;
 use App\Services\PasswordResetService;
 use App\Controllers\ProductController;
 use App\Controllers\SettingsController;
+use App\Controllers\ShoppingListController;
 use App\Core\App;
 use App\Core\Response;
 use App\Core\Router;
@@ -31,6 +32,7 @@ use App\Repositories\MenuRepository;
 use App\Repositories\NewsletterRepository;
 use App\Repositories\OrderRepository;
 use App\Repositories\ReviewRepository;
+use App\Repositories\ShoppingListRepository;
 use App\Repositories\ProductRepository;
 use App\Repositories\UserRepository;
 use App\Services\AuthService;
@@ -75,6 +77,7 @@ try {
     $menuCard = new MenuController($app, $authService, new MenuRepository($app->db));
     $reviewsPage = new ReviewController($app, $authService, new ReviewRepository($app->db));
     $newsletter = new NewsletterController($app, $authService, new NewsletterRepository($app->db));
+    $shoppingList = new ShoppingListController($app, $authService, new ShoppingListRepository($app->db), $orderRepo, $productRepo);
     $kitchen = new KitchenController($app, $authService, $orderRepo);
     $export = new ExportController($app, $authService, $orderRepo, $userRepo, $xlsxExporter);
     $settings = new SettingsController($app, $authService, $userRepo);
@@ -136,6 +139,8 @@ try {
     $router->post('/app/customers/:id', static fn ($req, $params): Response => $customers->update($req, $params));
     $router->post('/app/customers/:id/delete', static fn ($req, $params): Response => $customers->delete($req, $params));
 
+    $router->get('/app/shopping-list', static fn ($req): Response => $shoppingList->index($req));
+    $router->post('/app/shopping-list', static fn ($req): Response => $shoppingList->action($req));
     $router->get('/app/newsletter', static fn ($req): Response => $newsletter->index($req));
     $router->post('/app/newsletter', static fn ($req): Response => $newsletter->action($req));
     $router->get('/app/reviews', static fn ($req): Response => $reviewsPage->index($req));

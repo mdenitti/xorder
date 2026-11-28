@@ -192,3 +192,16 @@ CREATE TABLE IF NOT EXISTS `mailing_recipients` (
     UNIQUE KEY `uq_mailing_recipients_user_email` (`user_id`, `email`),
     CONSTRAINT `fk_mailing_recipients_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `shopping_list_items` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `user_id` INT UNSIGNED NOT NULL,
+    `product_name` VARCHAR(160) NOT NULL,
+    `quantity` DECIMAL(10,2) NOT NULL DEFAULT 1.00,
+    `unit_price` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+    `is_bought` TINYINT(1) NOT NULL DEFAULT 0,
+    `created_at` DATETIME NOT NULL,
+    PRIMARY KEY (`id`),
+    KEY `idx_shopping_items_user` (`user_id`, `id`),
+    CONSTRAINT `fk_shopping_items_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

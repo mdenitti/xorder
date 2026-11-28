@@ -33,6 +33,7 @@ final class Migrator
         'reviews',
         'newsletters',
         'mailing_recipients',
+        'shopping_list_items',
     ];
 
     private Database $db;

@@ -28,6 +28,8 @@ final class Migrator
         'widget_events',
         'login_attempts',
         'customers',
+        'menu_cards',
+        'menu_items',
     ];
 
     private Database $db;

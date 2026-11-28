@@ -1,0 +1,957 @@
+/* Feestelijke menukaart */
+/* Elke klasse begint met .menu- */
+
+/* ======================================================================
+   Basis
+   ====================================================================== */
+.menu-app {
+    --menu-rand: var(--border, #e3ded4);
+    --menu-zacht: var(--cream-50, #faf8f4);
+    --menu-pine: var(--pine-900, #14332b);
+    --menu-goud-app: var(--gold-500, #c88a2e);
+    --menu-tekst: var(--ink-900, #182220);
+    --menu-tekst-zacht: var(--ink-600, #4c5b57);
+    --menu-tekst-vaag: var(--ink-400, #7c8b87);
+    --menu-radius: var(--radius-lg, 18px);
+
+    display: grid;
+    gap: 28px;
+    color: var(--menu-tekst);
+}
+
+.menu-app svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+/* ======================================================================
+   Kopbalk
+   ====================================================================== */
+.menu-kop {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 24px;
+    padding: 28px 32px;
+    border-radius: var(--menu-radius);
+    background:
+        radial-gradient(circle at 92% 0%, rgba(200, 138, 46, 0.28), transparent 45%),
+        linear-gradient(135deg, var(--pine-950, #0c211b), var(--pine-800, #1d473c));
+    color: #fff;
+    box-shadow: var(--shadow-md, 0 12px 32px rgba(20, 51, 43, 0.08));
+}
+
+.menu-kop-tekst {
+    max-width: 560px;
+}
+
+.menu-eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--gold-100, #fbf3e4);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.menu-kop h1 {
+    margin: 0 0 6px;
+    color: #fff;
+    font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+    line-height: 1.15;
+}
+
+.menu-kop p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+/* Rechts in de kopbalk: de afdrukknop, verticaal in het midden en rechts uitgelijnd */
+.menu-kop-acties {
+    display: flex;
+    justify-content: flex-end;
+    align-self: center;
+}
+
+/* ======================================================================
+   Knoppen: elke tekstknop op deze pagina is even groot en gelijk van vorm
+   ====================================================================== */
+.menu-app .menu-knop {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-sizing: border-box;
+    height: 42px;
+    min-width: 240px;
+    margin: 0;
+    padding: 0 20px;
+    border-radius: 10px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.menu-app .menu-knop svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* ======================================================================
+   Werkblad: lijst links, zijbalk rechts
+   ====================================================================== */
+.menu-werkblad {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 24px;
+    align-items: start;
+}
+
+/* Linkerkolom: lijst en voorbeeld onder elkaar. Ze is altijd de langste kolom,
+   zodat er geen leeg vlak ontstaat; de zijbalk schuift mee (sticky) op zijn eigen hoogte. */
+.menu-hoofdkolom {
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+}
+
+.menu-zijbalk {
+    display: grid;
+    gap: 20px;
+    position: sticky;
+    top: calc(var(--header-offset, 92px) + 8px);
+}
+
+.menu-paneel {
+    margin: 0;
+    padding: 22px;
+    border: 1px solid var(--menu-rand);
+    border-radius: var(--menu-radius);
+    background: var(--surface, #fff);
+    box-shadow: var(--shadow-sm, 0 1px 3px rgba(20, 51, 43, 0.06));
+}
+
+.menu-paneel-kop {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.menu-paneel-kop h2 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.menu-paneel-kop p {
+    margin: 2px 0 0;
+    font-size: 0.85rem;
+    color: var(--menu-tekst-zacht);
+}
+
+.menu-paneel-kop form {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+/* Formuliervelden */
+.menu-velden {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.menu-veld {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+}
+
+.menu-veld > span {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--menu-tekst-zacht);
+}
+
+.menu-hint {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm, 8px);
+    background: var(--menu-zacht);
+    font-size: 0.85rem;
+    color: var(--menu-tekst-zacht);
+}
+
+/* Tabbladen in het paneel "Toevoegen" */
+.menu-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin-bottom: 16px;
+    padding: 4px;
+    border-radius: var(--radius-md, 12px);
+    background: var(--cream-100, #f3efe7);
+}
+
+.menu-tab {
+    padding: 8px 10px;
+    border: 0;
+    border-radius: var(--radius-sm, 8px);
+    background: transparent;
+    color: var(--menu-tekst-zacht);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.menu-tab[aria-selected="true"] {
+    background: var(--surface, #fff);
+    color: var(--menu-pine);
+    box-shadow: var(--shadow-sm, 0 1px 3px rgba(20, 51, 43, 0.06));
+}
+
+.menu-tab:focus-visible {
+    outline: 2px solid var(--menu-goud-app);
+    outline-offset: 2px;
+}
+
+/* Zonder JavaScript zijn beide formulieren zichtbaar; met JavaScript enkel het gekozen tabblad */
+.menu-js .menu-tabpaneel[hidden] {
+    display: none;
+}
+
+.menu-tabpaneel + .menu-tabpaneel {
+    margin-top: 20px;
+}
+
+.menu-js .menu-tabpaneel + .menu-tabpaneel {
+    margin-top: 0;
+}
+
+/* ======================================================================
+   Lijst met items op de kaart
+   ====================================================================== */
+.menu-rijen {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--menu-rand);
+    border-radius: var(--radius-md, 12px);
+    overflow: hidden;
+}
+
+.menu-rij + .menu-rij {
+    border-top: 1px solid var(--menu-rand);
+}
+
+.menu-rij-hoofd {
+    display: grid;
+    grid-template-columns: auto 28px minmax(0, 1fr) auto auto auto;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    transition: background 0.15s ease;
+}
+
+.menu-rij:hover .menu-rij-hoofd {
+    background: var(--menu-zacht);
+}
+
+/* Omhoog/omlaag naast elkaar, even groot als de andere icoonknoppen */
+.menu-volgorde {
+    display: flex;
+    gap: 4px;
+}
+
+.menu-volgorde form,
+.menu-rij-acties form {
+    margin: 0;
+}
+
+.menu-nummer {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--pine-100, #e7f0ed);
+    color: var(--menu-pine);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.menu-rij-tekst {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+}
+
+/* Naam altijd op één regel; te lang wordt afgekort met "…" (volledige naam bij muisaanwijzer) */
+.menu-rij-naam {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.menu-rij-omschrijving {
+    font-size: 0.85rem;
+    color: var(--menu-tekst-zacht);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.menu-label {
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.menu-label-assortiment {
+    background: var(--pine-100, #e7f0ed);
+    color: var(--pine-800, #1d473c);
+}
+
+.menu-label-eigen {
+    background: var(--gold-100, #fbf3e4);
+    color: var(--gold-600, #b2771f);
+}
+
+.menu-rij-prijs {
+    min-width: 76px;
+    text-align: right;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.menu-rij-acties {
+    display: flex;
+    gap: 4px;
+}
+
+/* Kleine knoppen met enkel een icoon */
+.menu-icoonknop {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--menu-rand);
+    border-radius: var(--radius-sm, 8px);
+    background: var(--surface, #fff);
+    color: var(--menu-tekst-zacht);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.menu-icoonknop:hover:not(:disabled),
+.menu-icoonknop[aria-expanded="true"] {
+    border-color: var(--pine-800, #1d473c);
+    background: var(--pine-100, #e7f0ed);
+    color: var(--menu-pine);
+}
+
+.menu-icoonknop-gevaar:hover:not(:disabled) {
+    border-color: var(--danger-bg, #fdecec);
+    background: var(--danger-bg, #fdecec);
+    color: var(--danger-ink, #9c2424);
+}
+
+.menu-icoonknop:disabled {
+    opacity: 0.25;
+    cursor: default;
+}
+
+.menu-icoonknop:focus-visible {
+    outline: 2px solid var(--menu-goud-app);
+    outline-offset: 1px;
+}
+
+/* Aanpassen-formulier onder een rij */
+.menu-bewerk {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+    align-items: end;
+    margin: 0;
+    padding: 4px 14px 16px 142px;
+    background: var(--menu-zacht);
+}
+
+.menu-js .menu-bewerk[hidden] {
+    display: none;
+}
+
+.menu-bewerk-knoppen {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* ======================================================================
+   Lege toestanden
+   ====================================================================== */
+.menu-leeg {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 40px 24px;
+    border: 2px dashed var(--menu-rand);
+    border-radius: var(--radius-md, 12px);
+    background: var(--menu-zacht);
+    text-align: center;
+}
+
+.menu-leeg-start {
+    border-color: var(--menu-goud-app);
+    background: linear-gradient(180deg, var(--gold-100, #fbf3e4), var(--surface, #fff));
+}
+
+.menu-leeg-icoon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--surface, #fff);
+    color: var(--menu-goud-app);
+    box-shadow: var(--shadow-sm, 0 1px 3px rgba(20, 51, 43, 0.06));
+}
+
+.menu-leeg-icoon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.menu-leeg h3 {
+    margin: 4px 0 0;
+    font-size: 1.15rem;
+}
+
+.menu-leeg p {
+    max-width: 440px;
+    margin: 0 0 6px;
+    color: var(--menu-tekst-zacht);
+}
+
+/* ======================================================================
+   Voorbeeld van de kaart
+   ====================================================================== */
+.menu-podium {
+    padding: 28px 24px 40px;
+    border-radius: var(--menu-radius);
+    background:
+        radial-gradient(circle at 50% 0%, rgba(200, 138, 46, 0.12), transparent 60%),
+        var(--cream-100, #f3efe7);
+}
+
+.menu-podium-kop {
+    margin-bottom: 22px;
+    text-align: center;
+}
+
+.menu-podium-kop h2 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.menu-podium-kop p {
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+    color: var(--menu-tekst-zacht);
+}
+
+/* ---------- De kaart zelf: feestelijke stijl ---------- */
+.menu-kaart {
+    --menu-rood: #8e1b22;
+    --menu-groen: #1f4a33;
+    --menu-goud: #b48a2c;
+    --menu-goud-licht: #e3c77a;
+    --menu-papier: #fdf7ea;
+    --menu-inkt: #2c2118;
+
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 14px;
+    background:
+        radial-gradient(circle at 0 0, var(--menu-rood) 0 22px, transparent 23px),
+        radial-gradient(circle at 100% 0, var(--menu-groen) 0 22px, transparent 23px),
+        radial-gradient(circle at 0 100%, var(--menu-groen) 0 22px, transparent 23px),
+        radial-gradient(circle at 100% 100%, var(--menu-rood) 0 22px, transparent 23px),
+        var(--menu-papier);
+    border: 3px solid var(--menu-goud);
+    border-radius: 6px;
+    box-shadow: 0 18px 40px rgba(60, 30, 10, 0.18);
+    color: var(--menu-inkt);
+    font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+}
+
+.menu-kaart-binnen {
+    padding: 36px 44px 28px;
+    border: 1px solid var(--menu-goud-licht);
+    outline: 1px solid var(--menu-goud);
+    outline-offset: -7px;
+    background: var(--menu-papier);
+}
+
+.menu-kaart-kop {
+    text-align: center;
+    margin-bottom: 26px;
+}
+
+.menu-kaart-ster {
+    margin: 0 0 6px;
+    color: var(--menu-goud);
+    letter-spacing: 0.6em;
+    font-size: 0.9rem;
+}
+
+.menu-kaart-titel {
+    margin: 0;
+    color: var(--menu-rood);
+    font-family: inherit;
+    font-size: 2.4rem;
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+}
+
+.menu-kaart-ondertitel {
+    margin: 8px 0 0;
+    color: var(--menu-groen);
+    font-size: 1.05rem;
+    font-variant: small-caps;
+    letter-spacing: 0.12em;
+}
+
+/* Gouden sierlijn met een ruit in het midden */
+.menu-kaart-sier {
+    position: relative;
+    height: 14px;
+    margin: 18px auto 0;
+    max-width: 320px;
+}
+
+.menu-kaart-sier::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    border-top: 1px solid var(--menu-goud);
+}
+
+.menu-kaart-sier::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    background: var(--menu-rood);
+    border: 2px solid var(--menu-goud);
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.menu-kaart-lijst {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+}
+
+.menu-kaart-item {
+    break-inside: avoid;
+}
+
+/* Naam ....... prijs */
+.menu-kaart-regel {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+/* Naam van het gerecht: altijd op één regel; te lang wordt afgekort met "…" */
+.menu-kaart-naam {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--menu-inkt);
+}
+
+/* Lege ruimte tussen naam en prijs (zonder stippellijn), zodat de prijzen rechts onder elkaar staan */
+.menu-kaart-stippen {
+    flex: 1;
+    min-width: 24px;
+}
+
+.menu-kaart-prijs {
+    font-weight: 700;
+    color: var(--menu-rood);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.menu-kaart-omschrijving {
+    margin: 3px 0 0;
+    color: var(--menu-groen);
+    font-style: italic;
+    font-size: 0.95rem;
+}
+
+.menu-kaart-leeg {
+    text-align: center;
+    font-style: italic;
+    color: var(--menu-groen);
+}
+
+.menu-kaart-voet {
+    margin-top: 26px;
+    text-align: center;
+}
+
+.menu-kaart-voet .menu-kaart-sier {
+    margin-top: 0;
+}
+
+.menu-kaart-voet p {
+    margin: 12px 0 0;
+    color: var(--menu-rood);
+    font-style: italic;
+    font-size: 1.1rem;
+}
+
+/* ======================================================================
+   Kleinere schermen
+   ====================================================================== */
+@media (max-width: 1000px) {
+    .menu-werkblad {
+        grid-template-columns: 1fr;
+    }
+
+    /* Eén kolom, gewoon onder elkaar (geen kaders naast elkaar met lege ruimte):
+       lijst, dan instellingen en toevoegen, dan het voorbeeld */
+    .menu-hoofdkolom {
+        display: contents;
+    }
+
+    .menu-zijbalk {
+        position: static;
+    }
+
+    .menu-podium {
+        order: 3;
+    }
+}
+
+@media (max-width: 680px) {
+    .menu-kop {
+        padding: 22px 20px;
+    }
+
+    .menu-rij-hoofd {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 4px 10px;
+    }
+
+    .menu-nummer,
+    .menu-label {
+        display: none;
+    }
+
+    .menu-rij-prijs {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    .menu-rij-acties {
+        grid-column: 2 / -1;
+        justify-content: flex-end;
+    }
+
+    .menu-bewerk {
+        grid-template-columns: 1fr;
+        padding: 4px 14px 16px;
+    }
+
+    .menu-kaart-binnen {
+        padding: 28px 18px 22px;
+    }
+
+    .menu-kaart-titel {
+        font-size: 1.8rem;
+    }
+}
+
+/* ======================================================================
+   Afdrukken: enkel de kaart, op A4
+   ====================================================================== */
+@page {
+    size: A4 portrait;
+    margin: 12mm;
+}
+
+@media print {
+    /* Header, menu, footer, meldingen, beheer en knoppen hebben .no-print */
+    .no-print {
+        display: none !important;
+    }
+
+    /* Bij afdrukken is de zijbalk weg: geen kolommen meer, de kaart krijgt de volle breedte */
+    .menu-werkblad,
+    .menu-hoofdkolom {
+        display: block !important;
+    }
+
+    .menu-pagina,
+    .menu-pagina .container,
+    .menu-app,
+    .menu-werkblad,
+    .menu-hoofdkolom,
+    .menu-podium {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+        width: auto !important;
+        background: none !important;
+    }
+
+    /* Kleuren en achtergronden van de kaart mee afdrukken */
+    .menu-kaart,
+    .menu-kaart * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .menu-kaart {
+        max-width: none;
+        margin: 0;
+        box-shadow: none;
+    }
+
+    .menu-kaart-binnen {
+        padding: 14mm 16mm 10mm;
+    }
+
+    .menu-kaart-titel {
+        font-size: 30pt;
+    }
+
+    .menu-kaart-naam {
+        font-size: 13pt;
+    }
+
+    .menu-kaart-omschrijving,
+    .menu-kaart-prijs {
+        font-size: 11pt;
+    }
+}
+
+/* Knoppen in formulieren: eigen breedte, niet uitgerekt, in het midden */
+.menu-velden > .menu-knop {
+    justify-self: center;
+}
+
+/* Knop in de kop van een paneel: rechts */
+.menu-paneel-kop .menu-knop {
+    justify-self: end;
+}
+
+.menu-bewerk-knoppen .menu-knop {
+    flex: 0 0 auto;
+}
+
+@media (max-width: 680px) {
+    .menu-app .menu-knop {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .menu-velden > .menu-knop,
+    .menu-paneel-kop .menu-knop {
+        justify-self: stretch;
+    }
+
+    .menu-paneel-kop {
+        flex-wrap: wrap;
+    }
+
+    .menu-paneel-kop form {
+        width: 100%;
+    }
+
+    .menu-bewerk-knoppen {
+        flex-direction: column-reverse;
+    }
+}
+
+@media (max-width: 680px) {
+    /* Kopbalk op gsm: alles onder elkaar, over de volle breedte */
+    .menu-kop {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-kop-acties {
+        width: 100%;
+    }
+}
+
+/* ======================================================================
+   Gangen: voorgerechten, hoofdgerechten, desserten
+   ====================================================================== */
+/* In het beheer: een titel per gang boven zijn eigen lijst */
+.menu-ganggroep + .menu-ganggroep {
+    margin-top: 22px;
+}
+
+.menu-gangtitel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    color: var(--menu-pine);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.menu-gangtelling {
+    display: grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--pine-100, #e7f0ed);
+    font-size: 0.72rem;
+    letter-spacing: 0;
+}
+
+/* Op de kaart: een sierlijke titel per gang */
+.menu-kaart-gang + .menu-kaart-gang {
+    margin-top: 26px;
+}
+
+.menu-kaart-gang {
+    break-inside: auto;
+}
+
+.menu-kaart-gangtitel {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 14px;
+    color: var(--menu-groen);
+    font-family: inherit;
+    font-size: 1.15rem;
+    font-weight: 700;
+    font-variant: small-caps;
+    letter-spacing: 0.14em;
+    text-align: center;
+}
+
+.menu-kaart-gangtitel::before,
+.menu-kaart-gangtitel::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--menu-goud-licht);
+}
+
+@media print {
+    .menu-kaart-gangtitel {
+        font-size: 14pt;
+    }
+}
+
+/* Een dunne gouden scheidingslijn onder elk gerecht, op het scherm en in de afdruk */
+.menu-kaart-item {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--menu-goud-licht);
+}
+
+.menu-kaart-lijst {
+    gap: 12px;
+}
+
+/* Een gangtitel blijft altijd bij zijn eerste gerecht (nooit alleen onderaan een pagina) */
+.menu-kaart-gangtitel {
+    break-after: avoid;
+    page-break-after: avoid;
+}
+
+@media print {
+    .menu-kaart-item {
+        border-bottom-color: #d9bf72;
+    }
+}
+
+@media print {
+    /* Compacter op papier: meer gerechten per A4 */
+    .menu-kaart-binnen {
+        padding: 10mm 14mm 8mm;
+    }
+
+    .menu-kaart-kop {
+        margin-bottom: 14px;
+    }
+
+    .menu-kaart-titel {
+        font-size: 26pt;
+    }
+
+    .menu-kaart-lijst {
+        gap: 7px;
+    }
+
+    .menu-kaart-item {
+        padding-bottom: 7px;
+    }
+
+    .menu-kaart-naam {
+        font-size: 12pt;
+    }
+
+    .menu-kaart-omschrijving {
+        margin-top: 1px;
+        font-size: 10pt;
+    }
+
+    .menu-kaart-gang + .menu-kaart-gang {
+        margin-top: 16px;
+    }
+
+    .menu-kaart-gangtitel {
+        margin-bottom: 8px;
+        font-size: 13pt;
+    }
+
+    .menu-kaart-voet {
+        margin-top: 16px;
+    }
+}

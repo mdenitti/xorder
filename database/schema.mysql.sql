@@ -122,3 +122,28 @@ CREATE TABLE IF NOT EXISTS `customers` (
     KEY `idx_customers_user_email` (`user_id`, `email`),
     CONSTRAINT `fk_customers_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `menu_cards` (
+    `user_id` INT UNSIGNED NOT NULL,
+    `title` VARCHAR(120) NOT NULL,
+    `subtitle` VARCHAR(200) NOT NULL DEFAULT '',
+    `updated_at` DATETIME NOT NULL,
+    PRIMARY KEY (`user_id`),
+    CONSTRAINT `fk_menu_cards_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `menu_items` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `user_id` INT UNSIGNED NOT NULL,
+    `product_id` INT UNSIGNED NULL DEFAULT NULL,
+    `name` VARCHAR(160) NOT NULL,
+    `description` VARCHAR(300) NOT NULL DEFAULT '',
+    `price` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+    `position` INT NOT NULL DEFAULT 0,
+    `course` VARCHAR(16) NOT NULL DEFAULT 'main',
+    `created_at` DATETIME NOT NULL,
+    PRIMARY KEY (`id`),
+    KEY `idx_menu_items_user_course` (`user_id`, `course`, `position`),
+    CONSTRAINT `fk_menu_items_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
+    CONSTRAINT `fk_menu_items_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

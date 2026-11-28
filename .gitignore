@@ -17,3 +17,6 @@ Thumbs.db
 /dist/
 /storage/logs/
 /mcp-crashcourse/
+
+# Superpowers workspace
+/.superpowers/

@@ -38,6 +38,16 @@ Elke cursist maakt `features/<voornaam>.php` met eigen assets in `public/feature
 De pagina verschijnt vanzelf op `/features/<voornaam>` en in het menu. Lees [CONTRIBUTING.md](CONTRIBUTING.md).
 Op productie staan features uit (`features.enabled = false`) en worden ze niet mee gedeployed.
 
+## Tests
+
+```bash
+php tests/run.php --mysql        # unit- en repositorytests op SQLite en lokale MySQL (root, geen wachtwoord)
+bash tests/with-sqlite.sh        # HTTP-smoke-tests op een tijdelijke kopie met SQLite-seed
+bash tests/with-mysql.sh         # idem op MySQL (database xorder_smoke)
+```
+
+De scripts raken je eigen `config/config.php` en SQLite-database niet aan.
+
 ## 3. Productie
 
 Zie [DEPLOY.md](DEPLOY.md). Kort: `bash bin/deploy-assurio.sh --dry-run`, daarna zonder `--dry-run`.

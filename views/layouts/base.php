@@ -25,6 +25,9 @@ declare(strict_types=1);
     <title><?= $e($pageTitle) ?> | <?= $e($t('brand.full')) ?></title>
     <link rel="icon" type="image/svg+xml" href="<?= $e($assetUrl('/assets/img/xorder-mark.svg')) ?>">
     <link rel="stylesheet" href="<?= $e($assetUrl('/assets/css/app.css')) ?>">
+    <?php foreach (($pageStyles ?? []) as $pageStyle): ?>
+        <link rel="stylesheet" href="<?= $e($assetUrl('/assets/css/' . $pageStyle)) ?>">
+    <?php endforeach; ?>
 </head>
 <body>
 <header class="site-header no-print">
@@ -119,5 +122,8 @@ declare(strict_types=1);
 </footer>
 
 <script src="<?= $e($assetUrl('/assets/js/app.js')) ?>"></script>
+<?php foreach (($pageScripts ?? []) as $pageScript): ?>
+    <script src="<?= $e($assetUrl('/assets/js/' . $pageScript)) ?>" defer></script>
+<?php endforeach; ?>
 </body>
 </html>

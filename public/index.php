@@ -8,6 +8,7 @@ use App\Controllers\DashboardController;
 use App\Controllers\DayPlanController;
 use App\Controllers\ExportController;
 use App\Controllers\FeatureController;
+use App\Controllers\InsightsController;
 use App\Controllers\KitchenController;
 use App\Controllers\LandingController;
 use App\Controllers\OrderController;
@@ -22,6 +23,7 @@ use App\Core\App;
 use App\Core\Response;
 use App\Core\Router;
 use App\Repositories\CustomerRepository;
+use App\Repositories\InsightsRepository;
 use App\Repositories\OrderRepository;
 use App\Repositories\ProductRepository;
 use App\Repositories\UserRepository;
@@ -63,6 +65,7 @@ try {
     $customers = new CustomerController($app, $authService, $customerRepo, $orderRepo);
     $orderCheck = new OrderCheckController($app, $authService, $orderRepo, new OrderHealthService());
     $dayPlan = new DayPlanController($app, $authService, $orderRepo);
+    $insights = new InsightsController($app, $authService, new InsightsRepository($app->db));
     $kitchen = new KitchenController($app, $authService, $orderRepo);
     $export = new ExportController($app, $authService, $orderRepo, $userRepo, $xlsxExporter);
     $settings = new SettingsController($app, $authService, $userRepo);
@@ -124,6 +127,7 @@ try {
     $router->post('/app/customers/:id', static fn ($req, $params): Response => $customers->update($req, $params));
     $router->post('/app/customers/:id/delete', static fn ($req, $params): Response => $customers->delete($req, $params));
 
+    $router->get('/app/insights', static fn ($req): Response => $insights->index($req));
     $router->get('/app/day-plan', static fn ($req): Response => $dayPlan->index($req));
     $router->get('/app/order-check', static fn ($req): Response => $orderCheck->index($req));
 

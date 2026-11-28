@@ -79,6 +79,21 @@
         });
     });
 
+    // "Meer"-menu sluiten bij een klik buiten het menu of bij Escape
+    var moreMenu = document.querySelector('details.nav-more');
+    if (moreMenu) {
+        document.addEventListener('click', function (ev) {
+            if (moreMenu.open && !moreMenu.contains(ev.target)) moreMenu.open = false;
+        });
+        document.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Escape' && moreMenu.open) {
+                moreMenu.open = false;
+                var summary = moreMenu.querySelector('summary');
+                if (summary) summary.focus();
+            }
+        });
+    }
+
     // Confirmation prompts
     document.querySelectorAll('[data-confirm]').forEach(function (el) {
         el.addEventListener('click', function (ev) {

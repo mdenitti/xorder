@@ -902,4 +902,7 @@ return [
     'cheese.sub_blue' => 'Blauwe kaas zonder gaten • muis piept langs het kaasje',
     'cheese.sub_brie' => 'Witschimmelkaas zonder gaten • muis piept langs het kaasje',
     'cheese.sub_edam' => 'Rode waskorst zonder gaten • muis piept langs het kaasje',
+
+    // Navigatie
+    'nav.more' => 'Meer',
 ];

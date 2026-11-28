@@ -902,4 +902,7 @@ return [
     'cheese.sub_blue' => 'Fromage bleu sans trous • la souris couine le long du fromage',
     'cheese.sub_brie' => 'Fromage à croûte fleurie sans trous • la souris couine le long du fromage',
     'cheese.sub_edam' => 'Croûte cirée rouge sans trous • la souris couine le long du fromage',
+
+    // Navigatie
+    'nav.more' => 'Plus',
 ];

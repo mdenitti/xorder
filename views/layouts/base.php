@@ -64,6 +64,33 @@ declare(strict_types=1);
                 <a class="nav-link <?= str_starts_with($currentPath, '/app/customers') ? 'is-active' : '' ?>" href="<?= $e($url('/app/customers')) ?>"><?= $e($t('nav.customers')) ?></a>
                 <a class="nav-link <?= $currentPath === '/app/kitchen' ? 'is-active' : '' ?>" href="<?= $e($url('/app/kitchen')) ?>"><?= $e($t('nav.kitchen')) ?></a>
                 <a class="nav-link <?= $currentPath === '/app/products' ? 'is-active' : '' ?>" href="<?= $e($url('/app/products')) ?>"><?= $e($t('nav.products')) ?></a>
+                <?php
+                $moreItems = [
+                    ['/app/day-plan', 'nav.day_plan'],
+                    ['/app/order-check', 'nav.order_check'],
+                    ['/app/insights', 'nav.insights'],
+                    ['/app/menu', 'nav.menu'],
+                    ['/app/reviews', 'nav.reviews'],
+                    ['/app/newsletter', 'nav.newsletter'],
+                    ['/app/shopping-list', 'nav.shopping_list'],
+                    ['/app/cheese-board', 'nav.cheese_board'],
+                ];
+                $moreActive = false;
+                foreach ($moreItems as [$morePath]) {
+                    if (str_starts_with($currentPath, $morePath)) {
+                        $moreActive = true;
+                        break;
+                    }
+                }
+                ?>
+                <details class="nav-more">
+                    <summary class="nav-link <?= $moreActive ? 'is-active' : '' ?>"><?= $e($t('nav.more')) ?></summary>
+                    <div class="nav-more-list">
+                        <?php foreach ($moreItems as [$morePath, $moreKey]): ?>
+                            <a class="nav-more-link <?= str_starts_with($currentPath, $morePath) ? 'is-active' : '' ?>" href="<?= $e($url($morePath)) ?>"><?= $e($t($moreKey)) ?></a>
+                        <?php endforeach; ?>
+                    </div>
+                </details>
                 <a class="nav-link <?= $currentPath === '/app/settings' ? 'is-active' : '' ?>" href="<?= $e($url('/app/settings')) ?>"><?= $e($t('nav.settings')) ?></a>
             <?php else: ?>
                 <a class="nav-link" href="<?= $e($url('/#voordelen')) ?>"><?= $e($t('nav.features')) ?></a>

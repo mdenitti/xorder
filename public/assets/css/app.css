@@ -179,6 +179,75 @@ a:hover {
     gap: 10px;
 }
 
+/* "Meer"-menu: uitklapmenu zonder JavaScript (<details>) */
+.nav-more {
+    position: relative;
+}
+
+.nav-more > summary {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+}
+
+.nav-more > summary::-webkit-details-marker {
+    display: none;
+}
+
+.nav-more > summary::after {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin: 0 0 3px 8px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.15s ease;
+}
+
+.nav-more[open] > summary::after {
+    transform: rotate(225deg);
+    margin-bottom: -2px;
+}
+
+.nav-more[open] > summary {
+    background: var(--pine-100);
+    color: var(--pine-900);
+}
+
+.nav-more-list {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 60;
+    min-width: 230px;
+    padding: 6px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 16px 36px rgba(12, 33, 27, 0.18);
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-more-link {
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink-600);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-more-link:hover,
+.nav-more-link.is-active {
+    background: var(--pine-100);
+    color: var(--pine-900);
+    text-decoration: none;
+}
+
 .lang-switch {
     display: inline-flex;
     border: 1px solid var(--border);
@@ -796,18 +865,26 @@ section[id] {
     .main-nav {
         order: 3;
         width: 100%;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
+        flex-wrap: wrap;
         padding-bottom: 2px;
-    }
-    .main-nav::-webkit-scrollbar {
-        display: none;
     }
     .nav-link {
         white-space: nowrap;
         flex-shrink: 0;
+    }
+    /* Op mobiel klapt "Meer" uit over de volle breedte, onder de balk */
+    .nav-more {
+        position: static;
+    }
+    .nav-more[open] {
+        flex-basis: 100%;
+    }
+    .nav-more-list {
+        position: static;
+        margin-top: 6px;
+        box-shadow: none;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
     }
     .header-actions {
         flex-wrap: wrap;

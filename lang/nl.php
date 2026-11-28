@@ -14,7 +14,7 @@ return [
     'nav.register' => 'Gratis starten',
     'nav.dashboard' => 'Overzicht',
     'nav.orders' => 'Bestellingen',
-    'nav.kitchen' => 'Keukenlijst',
+    'nav.kitchen' => 'Keuken',
     'nav.products' => 'Assortiment',
     'nav.settings' => 'Instellingen',
     'nav.backup_now' => 'Backup naar Excel',
@@ -409,7 +409,7 @@ return [
     'customers.picker_error' => 'Er ging iets mis. Probeer het opnieuw.',
 
     // Bestelcontrole
-    'nav.order_check' => 'Bestelcontrole',
+    'nav.order_check' => 'Controle',
     'order_check.title' => 'Bestelcontrole',
     'order_check.subtitle' => 'Ontdek mogelijke bestelproblemen voor ze voor verrassingen zorgen.',
     'order_check.recheck' => 'Opnieuw controleren',
@@ -447,7 +447,7 @@ return [
     'order_check.msg.duplicate' => 'Mogelijke dubbele bestelling (zelfde klant, dag en tijdslot)',
 
     // Dagplanning
-    'nav.day_plan' => 'Dagplanning',
+    'nav.day_plan' => 'Dagplan',
     'day_plan.title' => 'Dagplanning',
     'day_plan.order_one' => 'bestelling',
     'day_plan.order_many' => 'bestellingen',
@@ -822,7 +822,7 @@ return [
     'newsletter.import_many' => '{n} klanten toegevoegd aan je mailinglijst.',
 
     // Inkooplijst
-    'nav.shopping_list' => 'Inkooplijst',
+    'nav.shopping_list' => 'Inkoop',
     'shopping.title' => 'Inkooplijst',
     'shopping.subtitle' => 'Houd bij wat je nog moet inkopen voor de feestdagen.',
     'shopping.stat_lines' => 'Regels',

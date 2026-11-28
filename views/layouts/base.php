@@ -16,6 +16,8 @@ declare(strict_types=1);
  * @var callable $csrfField
  * @var array<int, string> $featureNames
  */
+$icons = require __DIR__ . '/icons.php';
+$icon = static fn (string $name, string $class = 'nav-icon'): string => '<svg class="' . $class . '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' . ($icons[$name] ?? '') . '</svg>';
 ?>
 <!DOCTYPE html>
 <html lang="<?= $e($locale) ?>">
@@ -59,11 +61,11 @@ declare(strict_types=1);
                 <a class="nav-link nav-link-features <?= str_starts_with($currentPath, '/features') ? 'is-active' : '' ?>" href="<?= $e($url('/features')) ?>">Features</a>
             <?php endif; ?>
             <?php if ($user !== null): ?>
-                <a class="nav-link <?= $currentPath === '/app' ? 'is-active' : '' ?>" href="<?= $e($url('/app')) ?>"><?= $e($t('nav.dashboard')) ?></a>
-                <a class="nav-link <?= str_starts_with($currentPath, '/app/orders') ? 'is-active' : '' ?>" href="<?= $e($url('/app/orders')) ?>"><?= $e($t('nav.orders')) ?></a>
-                <a class="nav-link <?= str_starts_with($currentPath, '/app/customers') ? 'is-active' : '' ?>" href="<?= $e($url('/app/customers')) ?>"><?= $e($t('nav.customers')) ?></a>
-                <a class="nav-link <?= $currentPath === '/app/kitchen' ? 'is-active' : '' ?>" href="<?= $e($url('/app/kitchen')) ?>"><?= $e($t('nav.kitchen')) ?></a>
-                <a class="nav-link <?= $currentPath === '/app/products' ? 'is-active' : '' ?>" href="<?= $e($url('/app/products')) ?>"><?= $e($t('nav.products')) ?></a>
+                <a class="nav-link <?= $currentPath === '/app' ? 'is-active' : '' ?>" href="<?= $e($url('/app')) ?>"><?= $icon('dashboard') ?><?= $e($t('nav.dashboard')) ?></a>
+                <a class="nav-link <?= str_starts_with($currentPath, '/app/orders') ? 'is-active' : '' ?>" href="<?= $e($url('/app/orders')) ?>"><?= $icon('orders') ?><?= $e($t('nav.orders')) ?></a>
+                <a class="nav-link <?= str_starts_with($currentPath, '/app/customers') ? 'is-active' : '' ?>" href="<?= $e($url('/app/customers')) ?>"><?= $icon('customers') ?><?= $e($t('nav.customers')) ?></a>
+                <a class="nav-link <?= $currentPath === '/app/kitchen' ? 'is-active' : '' ?>" href="<?= $e($url('/app/kitchen')) ?>"><?= $icon('kitchen') ?><?= $e($t('nav.kitchen')) ?></a>
+                <a class="nav-link <?= $currentPath === '/app/products' ? 'is-active' : '' ?>" href="<?= $e($url('/app/products')) ?>"><?= $icon('products') ?><?= $e($t('nav.products')) ?></a>
                 <?php
                 $moreItems = [
                     ['/app/day-plan', 'nav.day_plan'],
@@ -84,14 +86,13 @@ declare(strict_types=1);
                 }
                 ?>
                 <details class="nav-more">
-                    <summary class="nav-link <?= $moreActive ? 'is-active' : '' ?>"><?= $e($t('nav.more')) ?></summary>
+                    <summary class="nav-link <?= $moreActive ? 'is-active' : '' ?>"><?= $icon('more') ?><?= $e($t('nav.more')) ?></summary>
                     <div class="nav-more-list">
                         <?php foreach ($moreItems as [$morePath, $moreKey]): ?>
-                            <a class="nav-more-link <?= str_starts_with($currentPath, $morePath) ? 'is-active' : '' ?>" href="<?= $e($url($morePath)) ?>"><?= $e($t($moreKey)) ?></a>
+                            <a class="nav-more-link <?= str_starts_with($currentPath, $morePath) ? 'is-active' : '' ?>" href="<?= $e($url($morePath)) ?>"><?= $icon(substr($moreKey, 4)) ?><?= $e($t($moreKey)) ?></a>
                         <?php endforeach; ?>
                     </div>
                 </details>
-                <a class="nav-link <?= $currentPath === '/app/settings' ? 'is-active' : '' ?>" href="<?= $e($url('/app/settings')) ?>"><?= $e($t('nav.settings')) ?></a>
             <?php else: ?>
                 <a class="nav-link" href="<?= $e($url('/#voordelen')) ?>"><?= $e($t('nav.features')) ?></a>
                 <a class="nav-link" href="<?= $e($url('/#excel-backup')) ?>"><?= $e($t('nav.excel')) ?></a>
@@ -107,7 +108,8 @@ declare(strict_types=1);
             </div>
 
             <?php if ($user !== null): ?>
-                <a href="<?= $e($url('/app/export/xlsx')) ?>" class="btn btn-gold btn-sm"><?= $e($t('nav.backup_now')) ?></a>
+                <a class="nav-link nav-icon-only <?= $currentPath === '/app/settings' ? 'is-active' : '' ?>" href="<?= $e($url('/app/settings')) ?>" aria-label="<?= $e($t('nav.settings')) ?>" title="<?= $e($t('nav.settings')) ?>"><?= $icon('settings') ?></a>
+                <a href="<?= $e($url('/app/export/xlsx')) ?>" class="btn btn-excel btn-sm" aria-label="<?= $e($t('nav.backup_now')) ?>" title="<?= $e($t('nav.backup_now')) ?>"><?= $icon('excel', 'nav-icon nav-icon-excel') ?></a>
                 <form method="post" action="<?= $e($url('/logout')) ?>" style="margin:0;">
                     <?= $csrfField() ?>
                     <button type="submit" class="btn btn-outline btn-sm"><?= $e($t('nav.logout')) ?></button>

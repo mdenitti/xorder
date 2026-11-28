@@ -60,6 +60,32 @@ check('navigation: Frans menu', function () use ($http): void {
     $http->login('traiteur@voorbeeld.test', 'xorder123');
     $header = headerHtml($http->get('/app?lang=fr')['body']);
     assertContains('Clients', $header);
-    assertContains('Planning du jour', $header);
+    assertTrue(preg_match('#href="[^"]*/app/day-plan"[^>]*>.*?Planning\\s*</a>#s', $header) === 1, 'Planning in Meer-menu');
+    $http->get('/app?lang=nl');
+});
+
+check('navigation: menu-items hebben een icoon, instellingen en Excel-backup zijn icoonknoppen met label', function () use ($http, $expectedLinks, $primaryLinks): void {
+    $http->login('traiteur@voorbeeld.test', 'xorder123');
+    $header = headerHtml($http->get('/app')['body']);
+    // elk primair item en elk item in Meer heeft een svg-icoon
+    foreach (array_merge(array_slice($primaryLinks, 0, 5), $expectedLinks) as $path) {
+        assertTrue(preg_match('#<a [^>]*href="[^"]*' . preg_quote($path, '#') . '"[^>]*>\s*<svg class="nav-icon#', $header) === 1, 'icoon bij ' . $path);
+    }
+    // instellingen: enkel icoon, toegankelijk via aria-label
+    assertTrue(preg_match('#<a [^>]*nav-icon-only[^>]*href="[^"]*/app/settings"[^>]*aria-label="Instellingen"#', $header) === 1, 'instellingen icoonknop');
+    // Excel-backup: icoonknop met toegankelijke naam
+    assertTrue(preg_match('#<a [^>]*href="[^"]*/app/export/xlsx"[^>]*class="[^"]*btn-excel[^"]*"[^>]*aria-label="Backup naar Excel"#', $header) === 1, 'excel-icoonknop');
+    assertContains('nav-icon-excel', $header);
+    assertNotContains('>Backup naar Excel<', $header);
+});
+
+check('navigation: korte namen in de primaire balk (NL en FR)', function () use ($http): void {
+    $http->login('traiteur@voorbeeld.test', 'xorder123');
+    $nl = headerHtml($http->get('/app?lang=nl')['body']);
+    assertTrue(preg_match('#<a [^>]*href="[^"]*/app/kitchen"[^>]*>.*?Keuken\\s*</a>#s', $nl) === 1, 'korte naam Keuken');
+    assertNotContains('Keukenlijst', $nl);
+    $fr = headerHtml($http->get('/app?lang=fr')['body']);
+    assertNotContains('Tableau de bord', $fr);
+    assertNotContains('Liste cuisine', $fr);
     $http->get('/app?lang=nl');
 });

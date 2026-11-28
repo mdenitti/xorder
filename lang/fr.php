@@ -12,9 +12,9 @@ return [
     'nav.why_free' => 'Pourquoi gratuit ?',
     'nav.login' => 'Connexion',
     'nav.register' => 'Démarrer gratuitement',
-    'nav.dashboard' => 'Tableau de bord',
+    'nav.dashboard' => 'Aperçu',
     'nav.orders' => 'Commandes',
-    'nav.kitchen' => 'Liste cuisine',
+    'nav.kitchen' => 'Cuisine',
     'nav.products' => 'Assortiment',
     'nav.settings' => 'Paramètres',
     'nav.backup_now' => 'Backup vers Excel',
@@ -409,7 +409,7 @@ return [
     'customers.picker_error' => 'Une erreur s\'est produite. Réessayez.',
 
     // Bestelcontrole
-    'nav.order_check' => 'Contrôle des commandes',
+    'nav.order_check' => 'Contrôle',
     'order_check.title' => 'Contrôle des commandes',
     'order_check.subtitle' => 'Détectez les problèmes possibles avant qu\'ils ne réservent des surprises.',
     'order_check.recheck' => 'Contrôler à nouveau',
@@ -447,7 +447,7 @@ return [
     'order_check.msg.duplicate' => 'Commande possiblement en double (même client, jour et créneau)',
 
     // Dagplanning
-    'nav.day_plan' => 'Planning du jour',
+    'nav.day_plan' => 'Planning',
     'day_plan.title' => 'Planning du jour',
     'day_plan.order_one' => 'commande',
     'day_plan.order_many' => 'commandes',
@@ -822,7 +822,7 @@ return [
     'newsletter.import_many' => '{n} clients ajoutés à votre liste de diffusion.',
 
     // Inkooplijst
-    'nav.shopping_list' => 'Liste d\'achats',
+    'nav.shopping_list' => 'Achats',
     'shopping.title' => 'Liste d\'achats',
     'shopping.subtitle' => 'Suivez ce qu\'il vous reste à acheter pour les fêtes.',
     'shopping.stat_lines' => 'Lignes',

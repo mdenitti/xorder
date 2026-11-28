@@ -71,6 +71,10 @@ a:hover {
     z-index: 40;
 }
 
+.site-header .container {
+    max-width: 1320px; /* de balk mag breder zijn dan de inhoud, zodat het menu op één rij past */
+}
+
 .header-inner {
     display: flex;
     align-items: center;
@@ -154,12 +158,15 @@ a:hover {
 .main-nav {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 2px;
     flex-wrap: wrap;
 }
 
 .nav-link {
-    padding: 7px 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 9px;
     border-radius: var(--radius-sm);
     font-size: 0.92rem;
     font-weight: 600;
@@ -177,6 +184,45 @@ a:hover {
     display: flex;
     align-items: center;
     gap: 10px;
+}
+
+/* Iconen in de navigatie */
+.nav-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.nav-icon-only {
+    padding: 7px 9px;
+}
+
+.nav-icon-only .nav-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* Excel-backup: enkel het Excel-icoon */
+.btn-excel {
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 5px 7px;
+    line-height: 0;
+}
+
+.btn-excel:hover {
+    border-color: #1d6f42;
+    box-shadow: 0 0 0 3px rgba(29, 111, 66, 0.14);
+}
+
+.btn-excel .nav-icon {
+    width: 24px;
+    height: 24px;
 }
 
 /* "Meer"-menu: uitklapmenu zonder JavaScript (<details>) */
@@ -232,6 +278,9 @@ a:hover {
 }
 
 .nav-more-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     padding: 9px 12px;
     border-radius: var(--radius-sm);
     font-size: 0.92rem;

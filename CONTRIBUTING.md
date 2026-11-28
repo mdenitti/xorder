@@ -1,5 +1,7 @@
 # Meewerken aan XOrder (klasproject)
 
+> De features van de eerste klas (bestelcontrole, dagplanning, inzichten, menukaart, reviews, nieuwsbrief, inkooplijst, kaasplank) zitten nu als gewone onderdelen in de app, onder **Meer** in het menu. Nieuwe cursistfeatures volgen nog steeds de werkwijze hieronder.
+
 Iedereen bouwt een eigen feature. Om merge-conflicten te vermijden raakt niemand gezamenlijke bestanden aan.
 
 ## Wat mag je aanpassen?

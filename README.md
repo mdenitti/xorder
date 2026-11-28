@@ -4,6 +4,28 @@ Lichte, modulaire OOP PHP + MySQL webapplicatie voor traiteurs, slagers, bakkers
 
 Live: https://assurio.be/xorder/
 
+## Functies
+
+Na het aanmelden vind je alles in de navigatie. De vaste onderdelen staan in de balk, de rest onder **Meer**.
+
+| Onderdeel | Pagina | Wat het doet |
+| --- | --- | --- |
+| Overzicht | `/app` | Kerncijfers en eerstvolgende afhaaldagen |
+| Bestellingen | `/app/orders` | Feestbestellingen beheren, afhaalbon afdrukken. Klant zoeken (live) of aanmaken (modal) in het bestelscherm |
+| Klanten | `/app/customers` | Klantenlijst met zoeken, aanmaken, bewerken, verwijderen en bestelgeschiedenis per klant |
+| Keukenlijst | `/app/kitchen` | Wat er per dag klaargemaakt moet worden |
+| Assortiment | `/app/products` | Producten en prijzen |
+| Meer: Dagplanning | `/app/day-plan` | Bestellingen van één afhaaldag per tijdslot |
+| Meer: Bestelcontrole | `/app/order-check` | Spoort ontbrekende gegevens, verstreken afhaling en dubbele bestellingen op |
+| Meer: Inzichten | `/app/insights` | Omzet, topgerechten, topklanten, piekmomenten en groeiprognose voor volgend jaar |
+| Meer: Menukaart | `/app/menu` | Feestmenu per gang samenstellen uit je assortiment en afdrukken |
+| Meer: Reviews | `/app/reviews` | Klantbeoordelingen met sterren |
+| Meer: Nieuwsbrief | `/app/newsletter` | Nieuwsbriefconcepten met voorbeeld en een mailinglijst (er wordt nog niets verzonden) |
+| Meer: Inkooplijst | `/app/shopping-list` | Wat er ingekocht moet worden, ook vanuit een eerdere bestelling |
+| Meer: Kaasplank | `/app/cheese-board` | Interactieve 3D-kaasplank (Three.js, lokaal meegeleverd) |
+
+Klanten worden per handelaar bijgehouden. Een bestelling bewaart altijd zelf ook naam, telefoon en e-mail, zodat afdrukken en Excel hetzelfde blijven als een klant later verwijderd wordt.
+
 ## 1. Lokaal starten (SQLite, zonder extra installatie)
 
 ```bash

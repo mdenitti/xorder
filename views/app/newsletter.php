@@ -186,7 +186,7 @@ $viewUrl = static fn (string $view): string => $pageUrl . '?view=' . $view;
         <div class="newsletter-recipient-toolbar">
             <div>
                 <p class="newsletter-eyebrow"><?= $e($t('newsletter.list_title')) ?></p>
-                <h2><?= (int) $recipientStats['total'] ?> <?= $e($t((int) $recipientStats['newsletter.total'] === 1 ? 'newsletter.recipient_count_one' : 'newsletter.recipient_count_many')) ?></h2>
+                <h2><?= (int) $recipientStats['total'] ?> <?= $e($t((int) $recipientStats['total'] === 1 ? 'newsletter.recipient_count_one' : 'newsletter.recipient_count_many')) ?></h2>
                 <p class="newsletter-recipient-summary"><?= (int) $recipientStats['subscribed'] ?> <?= $e($t('newsletter.active_count')) ?></p>
             </div>
         </div>
@@ -244,7 +244,7 @@ $viewUrl = static fn (string $view): string => $pageUrl . '?view=' . $view;
                         <p class="newsletter-eyebrow"><?= $e($t('newsletter.list_title')) ?></p>
                         <h2 id="newsletter-recipient-list-title"><?= $e($t('newsletter.recipients_tab')) ?></h2>
                     </div>
-                    <span class="newsletter-draft-count"><?= (int) $recipientStats['total'] ?> <?= $e($t((int) $recipientStats['newsletter.total'] === 1 ? 'newsletter.recipient_count_one' : 'newsletter.recipient_count_many')) ?></span>
+                    <span class="newsletter-draft-count"><?= (int) $recipientStats['total'] ?> <?= $e($t((int) $recipientStats['total'] === 1 ? 'newsletter.recipient_count_one' : 'newsletter.recipient_count_many')) ?></span>
                 </div>
 
                 <?php if ($recipients === []): ?>

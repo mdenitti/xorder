@@ -34,6 +34,7 @@ final class Migrator
         'newsletters',
         'mailing_recipients',
         'shopping_list_items',
+        'schema_migrations',
     ];
 
     private Database $db;
@@ -54,9 +55,38 @@ final class Migrator
             }
         }
 
-        if ($this->ensureColumns()) {
-            // Kolom orders.customer_id is net toegevoegd: bestaande bestellingen aan klanten koppelen.
-            $this->backfillCustomers();
+        $this->ensureColumns();
+
+        // Bestaande bestellingen aan klanten koppelen: eenmalig, vastgelegd in schema_migrations.
+        // Mislukt de poging, dan rolt ook de marker terug en probeert de volgende aanvraag het opnieuw.
+        $this->runOnce('customers_backfill', fn () => $this->backfillInCurrentTransaction());
+    }
+
+    /**
+     * Voert $work hoogstens eenmaal uit. De marker en het werk staan in dezelfde transactie; een gelijktijdige
+     * aanvraag loopt vast op de unieke sleutel van de marker en slaat het werk over.
+     */
+    private function runOnce(string $name, callable $work): void
+    {
+        $done = $this->db->fetchOne('SELECT name FROM schema_migrations WHERE name = ?', [$name]);
+        if ($done !== null) {
+            return;
+        }
+
+        $this->db->beginTransaction();
+        try {
+            try {
+                $this->db->execute('INSERT INTO schema_migrations (name, applied_at) VALUES (?, ?)', [$name, date('Y-m-d H:i:s')]);
+            } catch (PDOException $e) {
+                $this->db->rollBack();
+
+                return; // een gelijktijdige aanvraag was ons voor
+            }
+            $work();
+            $this->db->commit();
+        } catch (Throwable $e) {
+            $this->db->rollBack();
+            throw $e;
         }
     }
 
@@ -69,15 +99,32 @@ final class Migrator
      */
     public function backfillCustomers(): int
     {
+        $this->db->beginTransaction();
+        try {
+            $created = $this->backfillInCurrentTransaction();
+            $this->db->commit();
+        } catch (Throwable $e) {
+            $this->db->rollBack();
+            throw $e;
+        }
+
+        return $created;
+    }
+
+    /**
+     * Het eigenlijke werk van backfillCustomers(), zonder eigen transactie (die beheert de aanroeper).
+     */
+    private function backfillInCurrentTransaction(): int
+    {
         $orders = $this->db->fetchAll(
-            "SELECT id, user_id, customer_name, customer_phone, customer_email
+            "SELECT id, user_id, customer_name, customer_phone, customer_email, is_demo
              FROM orders WHERE customer_id IS NULL AND TRIM(customer_name) != '' ORDER BY id ASC"
         );
         if ($orders === []) {
             return 0;
         }
 
-        /** @var array<string, array{user_id: int, row: array<string, mixed>, order_ids: array<int, int>}> $groups */
+        /** @var array<string, array{user_id: int, row: array<string, mixed>, order_ids: array<int, int>, all_demo: bool}> $groups */
         $groups = [];
         foreach ($orders as $row) {
             $key = $row['user_id'] . '|' . $this->customerKey(
@@ -86,8 +133,9 @@ final class Migrator
                 (string) $row['customer_name']
             );
             if (!isset($groups[$key])) {
-                $groups[$key] = ['user_id' => (int) $row['user_id'], 'row' => $row, 'order_ids' => []];
+                $groups[$key] = ['user_id' => (int) $row['user_id'], 'row' => $row, 'order_ids' => [], 'all_demo' => true];
             }
+            $groups[$key]['all_demo'] = $groups[$key]['all_demo'] && (int) $row['is_demo'] === 1;
             $groups[$key]['row'] = $row; // oplopend op id: de laatste is de recentste
             $groups[$key]['order_ids'][] = (int) $row['id'];
         }
@@ -101,43 +149,36 @@ final class Migrator
 
         $created = 0;
         $now = date('Y-m-d H:i:s');
-        $this->db->beginTransaction();
-        try {
-            foreach ($groups as $key => $group) {
-                $customerId = $existing[$key] ?? null;
-                if ($customerId === null) {
-                    $this->db->execute(
-                        'INSERT INTO customers (user_id, name, phone, email, address, notes, is_demo, created_at, updated_at)
-                         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
-                        [
-                            $group['user_id'],
-                            mb_substr(trim((string) $group['row']['customer_name']), 0, 160),
-                            mb_substr(trim((string) $group['row']['customer_phone']), 0, 60),
-                            mb_substr(trim((string) $group['row']['customer_email']), 0, 190),
-                            '',
-                            '',
-                            0,
-                            $now,
-                            $now,
-                        ]
-                    );
-                    $customerId = $this->db->lastInsertId();
-                    $existing[$key] = $customerId;
-                    $created++;
-                }
-
-                foreach (array_chunk($group['order_ids'], 200) as $chunk) {
-                    $placeholders = implode(',', array_fill(0, count($chunk), '?'));
-                    $this->db->execute(
-                        "UPDATE orders SET customer_id = ? WHERE id IN ({$placeholders}) AND customer_id IS NULL",
-                        array_merge([$customerId], $chunk)
-                    );
-                }
+        foreach ($groups as $key => $group) {
+            $customerId = $existing[$key] ?? null;
+            if ($customerId === null) {
+                $this->db->execute(
+                    'INSERT INTO customers (user_id, name, phone, email, address, notes, is_demo, created_at, updated_at)
+                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                    [
+                        $group['user_id'],
+                        mb_substr(trim((string) $group['row']['customer_name']), 0, 160),
+                        mb_substr(trim((string) $group['row']['customer_phone']), 0, 60),
+                        mb_substr(trim((string) $group['row']['customer_email']), 0, 190),
+                        '',
+                        '',
+                        $group['all_demo'] ? 1 : 0,
+                        $now,
+                        $now,
+                    ]
+                );
+                $customerId = $this->db->lastInsertId();
+                $existing[$key] = $customerId;
+                $created++;
             }
-            $this->db->commit();
-        } catch (Throwable $e) {
-            $this->db->rollBack();
-            throw $e;
+
+            foreach (array_chunk($group['order_ids'], 200) as $chunk) {
+                $placeholders = implode(',', array_fill(0, count($chunk), '?'));
+                $this->db->execute(
+                    "UPDATE orders SET customer_id = ? WHERE id IN ({$placeholders}) AND customer_id IS NULL",
+                    array_merge([$customerId], $chunk)
+                );
+            }
         }
 
         return $created;

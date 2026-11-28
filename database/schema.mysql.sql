@@ -205,3 +205,9 @@ CREATE TABLE IF NOT EXISTS `shopping_list_items` (
     KEY `idx_shopping_items_user` (`user_id`, `id`),
     CONSTRAINT `fk_shopping_items_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `schema_migrations` (
+    `name` VARCHAR(64) NOT NULL,
+    `applied_at` DATETIME NOT NULL,
+    PRIMARY KEY (`name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

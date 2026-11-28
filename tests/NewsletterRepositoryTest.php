@@ -118,3 +118,13 @@ test('newsletter_import_customers_skips_existing_blank_and_invalid', function (D
     $byEmail = array_column($repo->recipients($uid), 'status', 'email');
     assertSame(['anna@x.be' => 'unsubscribed', 'dirk@x.be' => 'subscribed'], $byEmail);
 });
+
+test('newsletter_setting_the_current_status_again_still_succeeds', function (Database $db): void {
+    $uid = makeUser($db);
+    $repo = new NewsletterRepository($db);
+    $repo->addRecipient($uid, 'A', 'a@x.be');
+    $id = (int) $repo->recipients($uid)[0]['id'];
+
+    assertSame(true, $repo->setRecipientStatus($id, $uid, 'subscribed'));
+}
+);

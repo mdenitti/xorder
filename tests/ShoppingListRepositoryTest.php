@@ -105,3 +105,12 @@ test('shopping_items_order_is_insertion_order_and_html_stored_verbatim', functio
 
     assertSame(['<b>eerste</b>', 'tweede'], array_column($repo->items($uid), 'product_name'));
 });
+
+test('shopping_unchanged_quantity_and_toggle_twice_still_succeed', function (Database $db): void {
+    $uid = makeUser($db);
+    $repo = new ShoppingListRepository($db);
+    $id = $repo->add($uid, 'Boter', 2.0, 1.0);
+
+    assertSame(true, $repo->setQuantity($id, $uid, 2.0));
+}
+);

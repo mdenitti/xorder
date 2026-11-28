@@ -142,3 +142,11 @@ test('menu_custom_item_truncates_and_stores_html_verbatim', function (Database $
     assertSame(160, mb_strlen($item['name']));
     assertSame(300, mb_strlen($item['description']));
 });
+
+test('menu_update_item_with_unchanged_values_still_succeeds', function (Database $db): void {
+    $uid = makeUser($db);
+    $repo = new MenuRepository($db);
+    $id = $repo->addCustom($uid, ['name' => 'Soep', 'description' => 'warm', 'price' => 5.0, 'course' => 'starter']);
+
+    assertSame(true, $repo->updateItem($id, $uid, ['name' => 'Soep', 'description' => 'warm', 'price' => 5.0, 'course' => 'starter']));
+});

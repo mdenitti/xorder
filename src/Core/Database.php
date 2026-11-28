@@ -32,6 +32,10 @@ final class Database
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                 PDO::ATTR_EMULATE_PREPARES => false,
+                // rowCount() = aantal gevonden rijen (zoals SQLite), niet enkel de echt gewijzigde:
+                // een update met dezelfde waarden is dan geen "niet gevonden".
+                // (PHP 8.4+: Pdo\Mysql::ATTR_FOUND_ROWS; PDO::MYSQL_ATTR_FOUND_ROWS is vanaf 8.5 deprecated)
+                (defined('Pdo\\Mysql::ATTR_FOUND_ROWS') ? constant('Pdo\\Mysql::ATTR_FOUND_ROWS') : constant('PDO::MYSQL_ATTR_FOUND_ROWS')) => true,
             ]);
             return;
         }

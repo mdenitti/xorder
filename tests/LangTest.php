@@ -29,3 +29,16 @@ test('lang_every_literal_key_used_in_views_and_src_exists', function (): void {
     }
     assertSame([], $missing, 'ontbrekende vertaalsleutels');
 });
+
+test('views_do_not_use_translation_keys_as_array_keys', function (): void {
+    $root = dirname(__DIR__);
+    $bad = [];
+    foreach (glob($root . '/views/*/*.php') ?: [] as $file) {
+        if (preg_match_all("/\\[\\'((?:newsletter|shopping|menu|reviews|insights|day_plan|order_check|customers|cheese|nav|orders)\\.[a-z_.]+)\\'\\]/", (string) file_get_contents($file), $m)) {
+            foreach ($m[1] as $key) {
+                $bad[] = basename($file) . ': ' . $key;
+            }
+        }
+    }
+    assertSame([], $bad, 'vertaalsleutel als array-sleutel (zoek-en-vervang-restant)');
+});

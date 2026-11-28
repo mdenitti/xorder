@@ -30,6 +30,7 @@ final class Migrator
         'customers',
         'menu_cards',
         'menu_items',
+        'reviews',
     ];
 
     private Database $db;

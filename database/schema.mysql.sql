@@ -147,3 +147,20 @@ CREATE TABLE IF NOT EXISTS `menu_items` (
     CONSTRAINT `fk_menu_items_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
     CONSTRAINT `fk_menu_items_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `reviews` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `user_id` INT UNSIGNED NOT NULL,
+    `reviewer_name` VARCHAR(120) NOT NULL,
+    `title` VARCHAR(160) NOT NULL DEFAULT '',
+    `rating` TINYINT UNSIGNED NOT NULL,
+    `comment` TEXT NOT NULL,
+    `is_demo` TINYINT(1) NOT NULL DEFAULT 0,
+    `created_at` DATETIME NOT NULL,
+    `updated_at` DATETIME NOT NULL,
+    `deleted_at` DATETIME NULL DEFAULT NULL,
+    PRIMARY KEY (`id`),
+    KEY `idx_reviews_user_rating` (`user_id`, `deleted_at`, `rating`),
+    KEY `idx_reviews_user_created` (`user_id`, `deleted_at`, `created_at`),
+    CONSTRAINT `fk_reviews_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -10,7 +10,7 @@ mkdir -p dist
 
 zip -rq "$OUT" . \
     -x '.git/*' '.github/*' '.gitignore' 'dist/*' 'bin/*' 'mcp-crashcourse/*' \
-    'features/*' 'public/features/*' \
+    'features/*' 'public/features/*' 'tests/*' 'docs/*' '.superpowers/*' \
     'config/config.php' \
     'storage/*.sqlite' 'storage/*.sqlite-*' 'storage/*.log' 'storage/logs/*' \
     '*.DS_Store'

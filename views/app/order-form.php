@@ -6,6 +6,7 @@ declare(strict_types=1);
  * @var \App\Models\User $user
  * @var \App\Models\Order|null $order
  * @var array<int, \App\Models\Product> $catalog
+ * @var \App\Models\Customer|null $selectedCustomer
  * @var callable $e
  * @var callable $t
  * @var callable $url
@@ -30,21 +31,43 @@ $pickupSlotVal = $isEdit ? $order->pickupSlot : ($user->timeSlots[0] ?? '10:00 -
         <a href="<?= $e($url('/app/orders')) ?>" class="btn btn-outline"><?= $e($t('orders.print_back')) ?></a>
     </div>
 
-    <form method="post" action="<?= $e($actionUrl) ?>" class="card">
+    <div class="card customers-picker" data-customer-picker
+         data-search-url="<?= $e($url('/app/customers/search')) ?>"
+         data-quick-url="<?= $e($url('/app/customers/quick')) ?>"
+         data-msg-none="<?= $e($t('customers.picker_none')) ?>"
+         data-msg-error="<?= $e($t('customers.picker_error')) ?>">
+        <label class="form-label" for="customer-search"><?= $e($t('customers.picker_label')) ?></label>
+        <div class="customers-picker-row">
+            <div class="customers-picker-field">
+                <input id="customer-search" class="form-control" type="search" autocomplete="off" maxlength="100"
+                       placeholder="<?= $e($t('customers.picker_placeholder')) ?>" data-picker-input
+                       role="combobox" aria-expanded="false" aria-controls="customer-results">
+                <ul id="customer-results" class="customers-picker-results" role="listbox" hidden data-picker-results></ul>
+            </div>
+            <button type="button" class="btn btn-outline" data-picker-new><?= $e($t('customers.picker_new')) ?></button>
+        </div>
+        <div class="customers-picker-chip" data-picker-chip <?= $selectedCustomer === null ? 'hidden' : '' ?>>
+            <span data-picker-chip-name><?= $e($selectedCustomer !== null ? $selectedCustomer->name : '') ?></span>
+            <button type="button" class="btn btn-outline btn-sm" data-picker-clear><?= $e($t('customers.picker_clear')) ?></button>
+        </div>
+    </div>
+
+    <form method="post" action="<?= $e($actionUrl) ?>" class="card" id="order-form">
         <?= $csrfField() ?>
+        <input type="hidden" name="customer_id" value="<?= $e($selectedCustomer !== null ? $selectedCustomer->id : '') ?>" data-picker-id>
 
         <div class="grid-3">
             <div class="form-group">
                 <label class="form-label" for="o-name"><?= $e($t('orders.customer_name')) ?> *</label>
-                <input id="o-name" class="form-control" type="text" name="customer_name" required value="<?= $e($isEdit ? $order->customerName : '') ?>">
+                <input id="o-name" class="form-control" type="text" name="customer_name" data-picker-name required value="<?= $e($isEdit ? $order->customerName : ($selectedCustomer !== null ? $selectedCustomer->name : '')) ?>">
             </div>
             <div class="form-group">
                 <label class="form-label" for="o-phone"><?= $e($t('orders.customer_phone')) ?></label>
-                <input id="o-phone" class="form-control" type="text" name="customer_phone" value="<?= $e($isEdit ? $order->customerPhone : '') ?>">
+                <input id="o-phone" class="form-control" type="text" name="customer_phone" data-picker-phone value="<?= $e($isEdit ? $order->customerPhone : ($selectedCustomer !== null ? $selectedCustomer->phone : '')) ?>">
             </div>
             <div class="form-group">
                 <label class="form-label" for="o-email"><?= $e($t('orders.customer_email')) ?></label>
-                <input id="o-email" class="form-control" type="email" name="customer_email" value="<?= $e($isEdit ? $order->customerEmail : '') ?>">
+                <input id="o-email" class="form-control" type="email" name="customer_email" data-picker-email value="<?= $e($isEdit ? $order->customerEmail : ($selectedCustomer !== null ? $selectedCustomer->email : '')) ?>">
             </div>
         </div>
 
@@ -160,3 +183,33 @@ $pickupSlotVal = $isEdit ? $order->pickupSlot : ($user->timeSlots[0] ?? '10:00 -
         </div>
     </form>
 </div>
+
+<dialog class="customers-modal" data-picker-dialog aria-labelledby="customer-modal-title">
+    <form method="post" action="<?= $e($url('/app/customers/quick')) ?>" data-picker-form>
+        <?= $csrfField() ?>
+        <h2 id="customer-modal-title"><?= $e($t('customers.new')) ?></h2>
+        <div class="form-group">
+            <label class="form-label" for="qc-name"><?= $e($t('customers.name')) ?> *</label>
+            <input id="qc-name" class="form-control" type="text" name="name" maxlength="160" required>
+        </div>
+        <div class="grid-2">
+            <div class="form-group">
+                <label class="form-label" for="qc-phone"><?= $e($t('customers.phone')) ?></label>
+                <input id="qc-phone" class="form-control" type="text" name="phone" maxlength="60">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="qc-email"><?= $e($t('customers.email')) ?></label>
+                <input id="qc-email" class="form-control" type="email" name="email" maxlength="190">
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="qc-address"><?= $e($t('customers.address')) ?></label>
+            <input id="qc-address" class="form-control" type="text" name="address" maxlength="255">
+        </div>
+        <p class="customers-modal-error" data-picker-error role="alert" hidden></p>
+        <div class="customers-modal-actions">
+            <button type="button" class="btn btn-outline" data-picker-cancel><?= $e($t('customers.picker_cancel')) ?></button>
+            <button type="submit" class="btn btn-primary"><?= $e($t('customers.save_btn')) ?></button>
+        </div>
+    </form>
+</dialog>

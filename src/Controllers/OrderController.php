@@ -8,6 +8,7 @@ use App\Core\App;
 use App\Core\Request;
 use App\Core\Response;
 use App\Models\Order;
+use App\Repositories\CustomerRepository;
 use App\Repositories\OrderRepository;
 use App\Repositories\ProductRepository;
 use App\Services\AuthService;
@@ -19,16 +20,19 @@ final class OrderController extends BaseController
 {
     private OrderRepository $orders;
     private ProductRepository $products;
+    private CustomerRepository $customers;
 
     public function __construct(
         App $app,
         AuthService $auth,
         OrderRepository $orders,
-        ProductRepository $products
+        ProductRepository $products,
+        CustomerRepository $customers
     ) {
         parent::__construct($app, $auth);
         $this->orders = $orders;
         $this->products = $products;
+        $this->customers = $customers;
     }
 
     public function index(Request $request): Response
@@ -71,12 +75,20 @@ final class OrderController extends BaseController
         }
 
         $catalog = $this->products->activeForUser($user->id);
+        $preselected = null;
+        $requestedId = $request->query('customer_id');
+        if (is_string($requestedId) && ctype_digit($requestedId)) {
+            $preselected = $this->customers->findForUser((int) $requestedId, $user->id);
+        }
 
         $html = $this->app->view->render('app/order-form', [
             'pageTitle' => $this->app->i18n->t('orders.new'),
             'user' => $user,
             'order' => null,
             'catalog' => $catalog,
+            'selectedCustomer' => $preselected,
+            'pageStyles' => ['customers.css'],
+            'pageScripts' => ['customer-picker.js'],
         ]);
 
         return Response::html($html);
@@ -93,7 +105,7 @@ final class OrderController extends BaseController
             return $csrfError;
         }
 
-        $payload = $this->extractOrderPayload($request);
+        $payload = $this->extractOrderPayload($request, $user->id);
         $items = $this->extractOrderItems($request, $user->id);
 
         if ($payload['customer_name'] === '' || $payload['pickup_date'] === '') {
@@ -138,6 +150,11 @@ final class OrderController extends BaseController
             'user' => $user,
             'order' => $order,
             'catalog' => $catalog,
+            'selectedCustomer' => $order->customerId !== null
+                ? $this->customers->findForUser($order->customerId, $user->id)
+                : null,
+            'pageStyles' => ['customers.css'],
+            'pageScripts' => ['customer-picker.js'],
         ]);
 
         return Response::html($html);
@@ -166,7 +183,7 @@ final class OrderController extends BaseController
             return Response::redirect($request->url('/app/orders'));
         }
 
-        $payload = $this->extractOrderPayload($request);
+        $payload = $this->extractOrderPayload($request, $user->id);
         $items = $this->extractOrderItems($request, $user->id);
 
         if ($payload['customer_name'] === '' || $payload['pickup_date'] === '') {
@@ -266,7 +283,7 @@ final class OrderController extends BaseController
     /**
      * @return array<string, mixed>
      */
-    private function extractOrderPayload(Request $request): array
+    private function extractOrderPayload(Request $request, int $userId): array
     {
         $status = (string) $request->post('status', 'confirmed');
         if (!in_array($status, Order::STATUSES, true)) {
@@ -280,10 +297,25 @@ final class OrderController extends BaseController
 
         $deposit = (float) str_replace(',', '.', (string) $request->post('deposit_amount', '0'));
 
+        // Klant uit het formulier telt enkel als hij bij deze handelaar hoort; lege velden komen uit de klant.
+        $rawCustomerId = $request->post('customer_id', '');
+        $customer = is_string($rawCustomerId) && ctype_digit($rawCustomerId)
+            ? $this->customers->findForUser((int) $rawCustomerId, $userId)
+            : null;
+        $name = trim((string) $request->post('customer_name', ''));
+        $phone = trim((string) $request->post('customer_phone', ''));
+        $email = trim((string) $request->post('customer_email', ''));
+        if ($customer !== null) {
+            $name = $name !== '' ? $name : $customer->name;
+            $phone = $phone !== '' ? $phone : $customer->phone;
+            $email = $email !== '' ? $email : $customer->email;
+        }
+
         return [
-            'customer_name' => trim((string) $request->post('customer_name', '')),
-            'customer_phone' => trim((string) $request->post('customer_phone', '')),
-            'customer_email' => trim((string) $request->post('customer_email', '')),
+            'customer_id' => $customer?->id,
+            'customer_name' => $name,
+            'customer_phone' => $phone,
+            'customer_email' => $email,
             'pickup_date' => trim((string) $request->post('pickup_date', '')),
             'pickup_slot' => trim((string) $request->post('pickup_slot', '')),
             'status' => $status,

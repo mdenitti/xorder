@@ -398,4 +398,13 @@ return [
     'customers.no_orders' => 'Deze klant heeft nog geen bestellingen.',
     'customers.new_order' => 'Nieuwe bestelling',
     'customers.error_name' => 'Geef een naam voor de klant in.',
+
+    // Klant kiezen in bestelscherm
+    'customers.picker_label' => 'Klant',
+    'customers.picker_placeholder' => 'Zoek een klant op naam, e-mail of telefoon...',
+    'customers.picker_new' => '+ Nieuwe klant',
+    'customers.picker_clear' => 'Koppeling wissen',
+    'customers.picker_cancel' => 'Annuleren',
+    'customers.picker_none' => 'Geen klanten gevonden. Maak een nieuwe klant aan.',
+    'customers.picker_error' => 'Er ging iets mis. Probeer het opnieuw.',
 ];

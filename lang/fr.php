@@ -398,4 +398,13 @@ return [
     'customers.no_orders' => 'Ce client n\'a pas encore de commandes.',
     'customers.new_order' => 'Nouvelle commande',
     'customers.error_name' => 'Indiquez le nom du client.',
+
+    // Klant kiezen in bestelscherm
+    'customers.picker_label' => 'Client',
+    'customers.picker_placeholder' => 'Rechercher un client par nom, e-mail ou téléphone...',
+    'customers.picker_new' => '+ Nouveau client',
+    'customers.picker_clear' => 'Supprimer le lien',
+    'customers.picker_cancel' => 'Annuler',
+    'customers.picker_none' => 'Aucun client trouvé. Créez un nouveau client.',
+    'customers.picker_error' => 'Une erreur s\'est produite. Réessayez.',
 ];

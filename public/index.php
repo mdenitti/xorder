@@ -56,7 +56,7 @@ try {
     $auth = new AuthController($app, $authService);
     $dashboard = new DashboardController($app, $authService, $orderRepo, $productRepo, $seeder);
     $products = new ProductController($app, $authService, $productRepo);
-    $orders = new OrderController($app, $authService, $orderRepo, $productRepo);
+    $orders = new OrderController($app, $authService, $orderRepo, $productRepo, $customerRepo);
     $customers = new CustomerController($app, $authService, $customerRepo, $orderRepo);
     $kitchen = new KitchenController($app, $authService, $orderRepo);
     $export = new ExportController($app, $authService, $orderRepo, $userRepo, $xlsxExporter);

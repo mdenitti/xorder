@@ -127,8 +127,8 @@ final class OrderRepository
                 'INSERT INTO orders (
                     user_id, order_number, customer_name, customer_phone, customer_email,
                     pickup_date, pickup_slot, status, payment_status, deposit_amount, total_amount,
-                    notes, is_demo, created_at, updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                    notes, is_demo, created_at, updated_at, customer_id
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
                 [
                     $userId,
                     $orderNumber,
@@ -145,6 +145,7 @@ final class OrderRepository
                     !empty($data['is_demo']) ? 1 : 0,
                     $now,
                     $now,
+                    $this->customerIdFrom($data),
                 ]
             );
 
@@ -185,7 +186,7 @@ final class OrderRepository
                 'UPDATE orders SET
                     customer_name = ?, customer_phone = ?, customer_email = ?,
                     pickup_date = ?, pickup_slot = ?, status = ?, payment_status = ?,
-                    deposit_amount = ?, total_amount = ?, notes = ?, updated_at = ?
+                    deposit_amount = ?, total_amount = ?, notes = ?, updated_at = ?, customer_id = ?
                  WHERE id = ? AND user_id = ?',
                 [
                     trim((string) $data['customer_name']),
@@ -199,6 +200,7 @@ final class OrderRepository
                     $total,
                     trim((string) ($data['notes'] ?? '')),
                     date('Y-m-d H:i:s'),
+                    $this->customerIdFrom($data),
                     $orderId,
                     $userId,
                 ]
@@ -212,6 +214,31 @@ final class OrderRepository
             $this->db->rollBack();
             throw $e;
         }
+    }
+
+    /**
+     * Bestellingen van één klant (nieuwste afhaaldatum eerst).
+     *
+     * @return array<int, Order>
+     */
+    public function listForCustomer(int $userId, int $customerId): array
+    {
+        $rows = $this->db->fetchAll(
+            'SELECT * FROM orders WHERE user_id = ? AND customer_id = ? ORDER BY pickup_date DESC, id DESC',
+            [$userId, $customerId]
+        );
+
+        return $this->hydrateOrdersWithItems($rows);
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     */
+    private function customerIdFrom(array $data): ?int
+    {
+        $id = $data['customer_id'] ?? null;
+
+        return is_int($id) && $id > 0 ? $id : null;
     }
 
     public function updateQuickStatus(int $orderId, int $userId, string $status, string $paymentStatus): void

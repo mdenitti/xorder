@@ -28,6 +28,7 @@ final class Order
     public bool $isDemo;
     public string $createdAt;
     public string $updatedAt;
+    public ?int $customerId;
 
     /** @var array<int, OrderItem> */
     public array $items;
@@ -52,7 +53,8 @@ final class Order
         bool $isDemo,
         string $createdAt,
         string $updatedAt,
-        array $items = []
+        array $items = [],
+        ?int $customerId = null
     ) {
         $this->id = $id;
         $this->userId = $userId;
@@ -71,6 +73,7 @@ final class Order
         $this->createdAt = $createdAt;
         $this->updatedAt = $updatedAt;
         $this->items = $items;
+        $this->customerId = $customerId;
     }
 
     /**
@@ -96,7 +99,8 @@ final class Order
             (bool) ($row['is_demo'] ?? false),
             (string) $row['created_at'],
             (string) $row['updated_at'],
-            $items
+            $items,
+            isset($row['customer_id']) && $row['customer_id'] !== '' ? (int) $row['customer_id'] : null
         );
     }
 

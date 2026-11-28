@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Controllers\AuthController;
+use App\Controllers\CustomerController;
 use App\Controllers\DashboardController;
 use App\Controllers\ExportController;
 use App\Controllers\FeatureController;
@@ -18,6 +19,7 @@ use App\Controllers\SettingsController;
 use App\Core\App;
 use App\Core\Response;
 use App\Core\Router;
+use App\Repositories\CustomerRepository;
 use App\Repositories\OrderRepository;
 use App\Repositories\ProductRepository;
 use App\Repositories\UserRepository;
@@ -44,6 +46,7 @@ try {
     $userRepo = new UserRepository($app->db);
     $productRepo = new ProductRepository($app->db);
     $orderRepo = new OrderRepository($app->db);
+    $customerRepo = new CustomerRepository($app->db);
 
     $seeder = new DemoSeederService($productRepo, $orderRepo, $userRepo, $app->i18n);
     $authService = new AuthService($userRepo, $app->session, $app->i18n, $seeder);
@@ -54,6 +57,7 @@ try {
     $dashboard = new DashboardController($app, $authService, $orderRepo, $productRepo, $seeder);
     $products = new ProductController($app, $authService, $productRepo);
     $orders = new OrderController($app, $authService, $orderRepo, $productRepo);
+    $customers = new CustomerController($app, $authService, $customerRepo, $orderRepo);
     $kitchen = new KitchenController($app, $authService, $orderRepo);
     $export = new ExportController($app, $authService, $orderRepo, $userRepo, $xlsxExporter);
     $settings = new SettingsController($app, $authService, $userRepo);
@@ -103,6 +107,17 @@ try {
     $router->post('/app/orders/:id/status', static fn ($req, $params): Response => $orders->updateStatus($req, $params));
     $router->post('/app/orders/:id/delete', static fn ($req, $params): Response => $orders->delete($req, $params));
     $router->get('/app/orders/:id/print', static fn ($req, $params): Response => $orders->printSlip($req, $params));
+
+    // Klanten: statische routes (new, search, quick) vóór de :id-routes
+    $router->get('/app/customers', static fn ($req): Response => $customers->index($req));
+    $router->get('/app/customers/new', static fn ($req): Response => $customers->create($req));
+    $router->get('/app/customers/search', static fn ($req): Response => $customers->search($req));
+    $router->post('/app/customers/quick', static fn ($req): Response => $customers->quick($req));
+    $router->post('/app/customers', static fn ($req): Response => $customers->store($req));
+    $router->get('/app/customers/:id', static fn ($req, $params): Response => $customers->show($req, $params));
+    $router->get('/app/customers/:id/edit', static fn ($req, $params): Response => $customers->edit($req, $params));
+    $router->post('/app/customers/:id', static fn ($req, $params): Response => $customers->update($req, $params));
+    $router->post('/app/customers/:id/delete', static fn ($req, $params): Response => $customers->delete($req, $params));
 
     $router->get('/app/kitchen', static fn ($req): Response => $kitchen->index($req));
     $router->get('/app/export/xlsx', static fn ($req): Response => $export->exportXlsx($req));

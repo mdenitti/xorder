@@ -1,0 +1,14 @@
+/* Klantenbeheer en klantkeuze in het bestelscherm */
+.customers-page .customers-stats { margin-bottom: 20px; }
+.customers-page .customers-details dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px 24px;
+    margin: 0;
+}
+.customers-page .customers-details dt { color: var(--ink-600); font-weight: 600; }
+.customers-page .customers-details dd { margin: 0; white-space: pre-line; }
+@media (max-width: 640px) {
+    .customers-page .customers-details dl { grid-template-columns: 1fr; gap: 2px; }
+    .customers-page .customers-details dd { margin-bottom: 10px; }
+}

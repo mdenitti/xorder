@@ -15,6 +15,13 @@
 
 DELETE FROM order_items;
 DELETE FROM orders;
+DELETE FROM shopping_list_items;
+DELETE FROM mailing_recipients;
+DELETE FROM newsletters;
+DELETE FROM menu_items;
+DELETE FROM menu_cards;
+DELETE FROM reviews;
+DELETE FROM customers;
 DELETE FROM products;
 DELETE FROM password_resets;
 DELETE FROM login_attempts;
@@ -112,3 +119,53 @@ INSERT INTO order_items (id, order_id, product_id, product_name, unit, quantity,
 INSERT INTO order_items (id, order_id, product_id, product_name, unit, quantity, unit_price, line_total) VALUES (37, 21, 16, 'Buche de Noel moka (6 pers.)', 'pièce', 2.00, 27.50, 55.00);
 INSERT INTO order_items (id, order_id, product_id, product_name, unit, quantity, unit_price, line_total) VALUES (38, 22, 20, 'Galette des rois frangipane', 'pièce', 2.00, 18.00, 36.00);
 INSERT INTO order_items (id, order_id, product_id, product_name, unit, quantity, unit_price, line_total) VALUES (39, 22, 18, 'Pain festif aux noix', 'pièce', 1.00, 5.80, 5.80);
+
+-- Klanten (een per bestelling, id gelijk aan het bestelnummer-id) en koppeling
+INSERT INTO customers (id, user_id, name, phone, email, address, notes, is_demo, created_at, updated_at) VALUES (1, 1, 'Fam. Peeters', '0475 12 34 56', 'peeters@voorbeeld.test', 'Kerkstraat 12, 2000 Antwerpen', '', 0, '2026-11-01 10:00:00', '2026-11-01 10:00:00');
+INSERT INTO customers (id, user_id, name, phone, email, address, notes, is_demo, created_at, updated_at) VALUES (2, 1, 'De Smet BV', '011 45 67 89', 'onthaal@desmet.voorbeeld.test', 'Dorpsplein 3, 2000 Antwerpen', '', 0, '2026-11-01 10:00:00', '2026-11-01 10:00:00');
+INSERT INTO customers (id, user_id, name, phone, email, address, notes, is_demo, created_at, updated_at) VALUES (3, 1, 'Claesen An', '0498 76 54 32', '', 'Molenweg 45, 2000 Antwerpen', '', 0, '2026-11-01 10:00:00', '2026-11-01 10:00:00');
+INSERT INTO customers (id, user_id, name, phone, email, address, notes, is_demo, created_at, updated_at) VALUES (4, 1, 'Janssens Marc', '0472 11 22 33', 'marc.janssens@voorbeeld.test', 'Stationsstraat 8, 2000 Antwerpen', '', 0, '2026-11-01 10:00:00', '2026-11-01 10:00:00');
+INSERT INTO customers (id, user_id, name, phone, email, address, notes, is_demo, created_at, updated_at) VALUES (5, 1, 'Wouters Els', '0486 44 55 66', '', 'Markt 21, 2000 Antwerpen', '', 0, '2026-11-01 10:00:00', '2026-11-01 10:00:00');
+INSERT INTO customers (id, user_id, name, phone, email, address, notes, is_demo, created_at, updated_at) VALUES (6, 1, 'Fam. Maes', '0495 98 76 54', 'maes@voorbeeld.test', 'Bosstraat 17, 2000 Antwerpen', '', 0, '2026-11-01 10:00:00', '2026-11-01 10:00:00');
+INSERT INTO customers (id, user_id, name, phone, email, address, notes, is_demo, created_at, updated_at) VALUES (7, 1, 'Vermeulen Tom', '0479 00 11 22', '', 'Lindenlaan 5, 2000 Antwerpen', '', 0, '2026-11-01 10:00:00', '2026-11-01 10:00:00');
+INSERT INTO customers (id, user_id, name, phone, email, address, notes, is_demo, created_at, updated_at) VALUES (8, 1, 'Goossens Lies', '0468 33 44 55', 'lies.goossens@voorbeeld.test', 'Schoolstraat 30, 2000 Antwerpen', '', 0, '2026-11-01 10:00:00', '2026-11-01 10:00:00');
+INSERT INTO customers (id, user_id, name, phone, email, address, notes, is_demo, created_at, updated_at) VALUES (9, 1, 'Bakker & Zonen', '03 210 45 67', 'info@bakkerzonen.voorbeeld.test', 'Heuvelstraat 9, 2000 Antwerpen', '', 0, '2026-11-01 10:00:00', '2026-11-01 10:00:00');
+INSERT INTO customers (id, user_id, name, phone, email, address, notes, is_demo, created_at, updated_at) VALUES (10, 1, 'Willems Sarah', '0493 22 11 00', '', 'Nieuwstraat 14, 2000 Antwerpen', '', 0, '2026-11-01 10:00:00', '2026-11-01 10:00:00');
+INSERT INTO customers (id, user_id, name, phone, email, address, notes, is_demo, created_at, updated_at) VALUES (11, 1, 'Fam. Mertens', '0477 55 66 77', 'mertens@voorbeeld.test', 'Koningin Astridlaan 2, 2000 Antwerpen', '', 0, '2026-11-01 10:00:00', '2026-11-01 10:00:00');
+INSERT INTO customers (id, user_id, name, phone, email, address, notes, is_demo, created_at, updated_at) VALUES (12, 1, 'Dubois Karel', '0484 77 88 99', '', 'Rue de la Gare 6, 2000 Antwerpen', '', 0, '2026-11-01 10:00:00', '2026-11-01 10:00:00');
+INSERT INTO customers (id, user_id, name, phone, email, address, notes, is_demo, created_at, updated_at) VALUES (13, 2, 'Fam. Hermans', '0476 10 20 30', 'hermans@voorbeeld.test', 'Kerkstraat 12', '', 0, '2026-11-01 10:00:00', '2026-11-01 10:00:00');
+INSERT INTO customers (id, user_id, name, phone, email, address, notes, is_demo, created_at, updated_at) VALUES (14, 2, 'Lambrechts Jan', '0489 40 50 60', '', 'Bosstraat 17', '', 0, '2026-11-01 10:00:00', '2026-11-01 10:00:00');
+INSERT INTO customers (id, user_id, name, phone, email, address, notes, is_demo, created_at, updated_at) VALUES (15, 2, 'Fam. Smets', '0471 70 80 90', 'smets@voorbeeld.test', 'Koningin Astridlaan 2', '', 0, '2026-11-01 10:00:00', '2026-11-01 10:00:00');
+INSERT INTO customers (id, user_id, name, phone, email, address, notes, is_demo, created_at, updated_at) VALUES (16, 2, 'Pauwels Ine', '0497 12 12 12', '', 'Stationsstraat 8', '', 0, '2026-11-01 10:00:00', '2026-11-01 10:00:00');
+INSERT INTO customers (id, user_id, name, phone, email, address, notes, is_demo, created_at, updated_at) VALUES (17, 2, 'Michiels Bart', '0473 34 34 34', 'bart.michiels@voorbeeld.test', 'Heuvelstraat 9', '', 0, '2026-11-01 10:00:00', '2026-11-01 10:00:00');
+INSERT INTO customers (id, user_id, name, phone, email, address, notes, is_demo, created_at, updated_at) VALUES (18, 2, 'Fam. Jacobs', '0499 56 56 56', '', 'Dorpsplein 3', '', 0, '2026-11-01 10:00:00', '2026-11-01 10:00:00');
+INSERT INTO customers (id, user_id, name, phone, email, address, notes, is_demo, created_at, updated_at) VALUES (19, 3, 'Famille Dupont', '0470 11 11 11', 'dupont@exemple.test', 'Lindenlaan 5', '', 0, '2026-11-01 10:00:00', '2026-11-01 10:00:00');
+INSERT INTO customers (id, user_id, name, phone, email, address, notes, is_demo, created_at, updated_at) VALUES (20, 3, 'Martin Sophie', '0485 22 22 22', '', 'Rue de la Gare 6', '', 0, '2026-11-01 10:00:00', '2026-11-01 10:00:00');
+INSERT INTO customers (id, user_id, name, phone, email, address, notes, is_demo, created_at, updated_at) VALUES (21, 3, 'Lefebvre Paul', '0494 33 33 33', 'paul.lefebvre@exemple.test', 'Markt 21', '', 0, '2026-11-01 10:00:00', '2026-11-01 10:00:00');
+INSERT INTO customers (id, user_id, name, phone, email, address, notes, is_demo, created_at, updated_at) VALUES (22, 3, 'Famille Leroy', '0478 44 44 44', '', 'Nieuwstraat 14', '', 0, '2026-11-01 10:00:00', '2026-11-01 10:00:00');
+INSERT INTO customers (id, user_id, name, phone, email, address, notes, is_demo, created_at, updated_at) VALUES (23, 1, 'Van den Broeck Eva', '0481 90 80 70', 'eva.vandenbroeck@voorbeeld.test', 'Lindenlaan 11, 2000 Antwerpen', 'Vraagt altijd naar glutenvrije opties.', 0, '2026-11-05 09:00:00', '2026-11-05 09:00:00');
+UPDATE orders SET customer_id = id;
+
+-- Reviews
+INSERT INTO reviews (id, user_id, reviewer_name, title, rating, comment, is_demo, created_at, updated_at, deleted_at) VALUES (1, 1, 'Sofie Peeters', 'Feestmenu tot in de puntjes verzorgd', 5, 'Alles stond op het afgesproken uur klaar en heel netjes verpakt.', 0, '2026-12-02 10:00:00', '2026-12-02 10:00:00', NULL);
+INSERT INTO reviews (id, user_id, reviewer_name, title, rating, comment, is_demo, created_at, updated_at, deleted_at) VALUES (2, 1, 'Marc De Smet', 'Vlotte afhaling', 4, 'Geen wachttijd aan de toog ondanks de drukte.', 0, '2026-12-03 11:30:00', '2026-12-03 11:30:00', NULL);
+INSERT INTO reviews (id, user_id, reviewer_name, title, rating, comment, is_demo, created_at, updated_at, deleted_at) VALUES (3, 1, 'Katrien Janssens', '', 3, 'Lekker gegeten, rond de middag even moeten wachten.', 0, '2026-12-05 12:15:00', '2026-12-05 12:15:00', NULL);
+
+-- Menukaart
+INSERT INTO menu_cards (user_id, title, subtitle, updated_at) VALUES (1, 'Feestmenu Kerst en Nieuwjaar', 'Bestel tijdig voor de feestdagen', '2026-11-10 09:00:00');
+INSERT INTO menu_items (id, user_id, product_id, name, description, price, position, course, created_at) VALUES (1, 1, 5, 'Huisgemaakte vissoep met rouille', 'Met geroosterd brood', 14.00, 1, 'starter', '2026-11-10 09:00:00');
+INSERT INTO menu_items (id, user_id, product_id, name, description, price, position, course, created_at) VALUES (2, 1, 4, 'Hertenkalfsfilet met wildsaus en stoofpeertjes', '', 31.50, 2, 'main', '2026-11-10 09:00:00');
+INSERT INTO menu_items (id, user_id, product_id, name, description, price, position, course, created_at) VALUES (3, 1, 3, 'Kalkoenrollade met kroketten en champagnesaus', '', 22.00, 3, 'main', '2026-11-10 09:00:00');
+INSERT INTO menu_items (id, user_id, product_id, name, description, price, position, course, created_at) VALUES (4, 1, 8, 'Ambachtelijke kerststronk praline (6 pers.)', 'Naar keuze met chocolade of koffie', 29.00, 4, 'dessert', '2026-11-10 09:00:00');
+
+-- Nieuwsbrief en mailinglijst
+INSERT INTO newsletters (id, user_id, subject, preheader, headline, body, cta_label, cta_url, created_at, updated_at) VALUES (1, 1, 'Ons feestmenu is er', 'Bestel nu voor 20 december', 'Feestelijk genieten', 'Beste klant, ons feestmenu staat klaar. Bestel tijdig om zeker te zijn van je afhaaldag.', 'Bekijk het menu', 'https://voorbeeld.test/menu', '2026-11-12 10:00:00', '2026-11-12 10:00:00');
+INSERT INTO mailing_recipients (id, user_id, name, email, status, created_at) VALUES (1, 1, 'Fam. Peeters', 'peeters@voorbeeld.test', 'subscribed', '2026-11-12 10:00:00');
+INSERT INTO mailing_recipients (id, user_id, name, email, status, created_at) VALUES (2, 1, 'Janssens Marc', 'marc.janssens@voorbeeld.test', 'subscribed', '2026-11-12 10:00:00');
+INSERT INTO mailing_recipients (id, user_id, name, email, status, created_at) VALUES (3, 1, 'Fam. Maes', 'maes@voorbeeld.test', 'unsubscribed', '2026-11-12 10:00:00');
+
+-- Inkooplijst
+INSERT INTO shopping_list_items (id, user_id, product_name, quantity, unit_price, is_bought, created_at) VALUES (1, 1, 'Hertenkalfsfilet', 12, 18.50, 0, '2026-11-15 08:00:00');
+INSERT INTO shopping_list_items (id, user_id, product_name, quantity, unit_price, is_bought, created_at) VALUES (2, 1, 'Verse kreeft', 8, 22.00, 1, '2026-11-15 08:05:00');
+INSERT INTO shopping_list_items (id, user_id, product_name, quantity, unit_price, is_bought, created_at) VALUES (3, 1, 'Slagroom', 6, 3.20, 0, '2026-11-15 08:10:00');
+

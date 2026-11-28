@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Core\I18n;
+use App\Repositories\CustomerRepository;
 use App\Repositories\OrderRepository;
 use App\Repositories\ProductRepository;
+use App\Repositories\ReviewRepository;
 use App\Repositories\UserRepository;
 
 /**
@@ -19,17 +21,23 @@ final class DemoSeederService
     private OrderRepository $orders;
     private UserRepository $users;
     private I18n $i18n;
+    private ?CustomerRepository $customers;
+    private ?ReviewRepository $reviews;
 
     public function __construct(
         ProductRepository $products,
         OrderRepository $orders,
         UserRepository $users,
-        I18n $i18n
+        I18n $i18n,
+        ?CustomerRepository $customers = null,
+        ?ReviewRepository $reviews = null
     ) {
         $this->products = $products;
         $this->orders = $orders;
         $this->users = $users;
         $this->i18n = $i18n;
+        $this->customers = $customers;
+        $this->reviews = $reviews;
     }
 
     public function seedForUser(int $userId): void
@@ -90,6 +98,7 @@ final class DemoSeederService
         );
 
         $this->orders->createWithItems($userId, [
+            'customer_id' => $this->demoCustomer($userId, 'Fam. Peeters', '0475 12 34 56', 'peeters@voorbeeld.be'),
             'customer_name' => 'Fam. Peeters',
             'customer_phone' => '0475 12 34 56',
             'customer_email' => 'peeters@voorbeeld.be',
@@ -118,6 +127,7 @@ final class DemoSeederService
         ]);
 
         $this->orders->createWithItems($userId, [
+            'customer_id' => $this->demoCustomer($userId, 'De Smet BV', '011 45 67 89', 'onthaal@desmet-bv.be'),
             'customer_name' => 'De Smet BV',
             'customer_phone' => '011 45 67 89',
             'customer_email' => 'onthaal@desmet-bv.be',
@@ -146,6 +156,7 @@ final class DemoSeederService
         ]);
 
         $this->orders->createWithItems($userId, [
+            'customer_id' => $this->demoCustomer($userId, 'Claesen An', '0498 76 54 32', ''),
             'customer_name' => 'Claesen An',
             'customer_phone' => '0498 76 54 32',
             'customer_email' => '',
@@ -173,12 +184,25 @@ final class DemoSeederService
             ],
         ]);
 
+        $this->reviews?->seedDemo($userId, $this->i18n->locale(), true);
+
         $this->users->setHasDemoData($userId, true);
+    }
+
+    private function demoCustomer(int $userId, string $name, string $phone, string $email): ?int
+    {
+        if ($this->customers === null) {
+            return null;
+        }
+
+        return $this->customers->create($userId, ['name' => $name, 'phone' => $phone, 'email' => $email], true);
     }
 
     public function clearForUser(int $userId): void
     {
         $this->orders->deleteDemoForUser($userId);
+        $this->customers?->deleteDemoForUser($userId);
+        $this->reviews?->deleteDemoForUser($userId);
         $this->products->deleteDemoForUser($userId);
         $this->users->setHasDemoData($userId, false);
     }

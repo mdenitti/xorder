@@ -22,7 +22,7 @@ Zonder `config/config.php` gebruikt de app `config/config.example.php` (SQLite i
 php bin/seed.php
 ```
 
-Vult je lokale database met [database/seed.sql](database/seed.sql): drie zaken, 20 producten en 22 bestellingen verspreid over alle feestdagen, tijdsloten, statussen en betaalstatussen. Werkt met SQLite en MySQL, zonder extra tools.
+Vult je lokale database met [database/seed.sql](database/seed.sql): drie zaken, 20 producten, 22 bestellingen, klanten, reviews, een menukaart, nieuwsbriefdata en een inkooplijst verspreid over alle feestdagen, tijdsloten, statussen en betaalstatussen. Werkt met SQLite en MySQL, zonder extra tools.
 
 | Account | Zaak | Taal |
 | --- | --- | --- |

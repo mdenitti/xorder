@@ -68,16 +68,20 @@ final class Http
     }
 
     /** Registreert een nieuw, leeg account (zonder demodata) en meldt aan. Geeft het e-mailadres terug. */
-    public function registerFresh(): string
+    public function registerFresh(bool $withDemo = false): string
     {
         $this->logout();
         $email = 'smoke-' . bin2hex(random_bytes(4)) . '@voorbeeld.test';
-        $r = $this->post('/register', [
+        $fields = [
             'business_name' => 'Smoke Zaak',
             'sector' => 'traiteur',
             'email' => $email,
             'password' => 'smoke-pass-1',
-        ]);
+        ];
+        if ($withDemo) {
+            $fields['seed_demo'] = '1';
+        }
+        $r = $this->post('/register', $fields);
         if ($r['status'] !== 302) {
             throw new RuntimeException('Registratie mislukt (status ' . $r['status'] . ')');
         }

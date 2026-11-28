@@ -165,6 +165,12 @@ final class ReviewRepository
         ) > 0;
     }
 
+    /** Verwijdert de voorbeeldreviews van een handelaar definitief (ook de zacht verwijderde). */
+    public function deleteDemoForUser(int $userId): void
+    {
+        $this->db->execute('DELETE FROM reviews WHERE user_id = ? AND is_demo = 1', [$userId]);
+    }
+
     /**
      * Zet 6 voorbeeldreviews klaar (NL of FR).
      *

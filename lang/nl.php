@@ -905,4 +905,10 @@ return [
 
     // Navigatie
     'nav.more' => 'Meer',
+
+    // Excel klanten
+    'xlsx.sheet_customers' => 'Klanten',
+    'xlsx.col_address' => 'Adres',
+    'xlsx.col_total_ordered' => 'Totaal besteld',
+    'xlsx.col_last_order' => 'Laatste bestelling',
 ];

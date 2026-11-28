@@ -62,7 +62,7 @@ try {
     $orderRepo = new OrderRepository($app->db);
     $customerRepo = new CustomerRepository($app->db);
 
-    $seeder = new DemoSeederService($productRepo, $orderRepo, $userRepo, $app->i18n);
+    $seeder = new DemoSeederService($productRepo, $orderRepo, $userRepo, $app->i18n, $customerRepo, new ReviewRepository($app->db));
     $authService = new AuthService($userRepo, $app->session, $app->i18n, $seeder);
     $xlsxExporter = new XlsxExporter($app->i18n);
 
@@ -81,7 +81,7 @@ try {
     $shoppingList = new ShoppingListController($app, $authService, new ShoppingListRepository($app->db), $orderRepo, $productRepo);
     $cheeseBoard = new CheeseBoardController($app, $authService);
     $kitchen = new KitchenController($app, $authService, $orderRepo);
-    $export = new ExportController($app, $authService, $orderRepo, $userRepo, $xlsxExporter);
+    $export = new ExportController($app, $authService, $orderRepo, $userRepo, $xlsxExporter, $customerRepo);
     $settings = new SettingsController($app, $authService, $userRepo);
     $resetService = new PasswordResetService($app->db, $userRepo, $app->i18n, $app->config);
     $throttle = new LoginThrottle($app->db);

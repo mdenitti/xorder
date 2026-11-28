@@ -133,6 +133,16 @@ final class CustomerRepository
         $this->db->execute('DELETE FROM customers WHERE id = ? AND user_id = ?', [$id, $userId]);
     }
 
+    /** Verwijdert de demoklanten van een handelaar (bestellingen blijven, hun koppeling wordt leeg). */
+    public function deleteDemoForUser(int $userId): void
+    {
+        $this->db->execute(
+            'UPDATE orders SET customer_id = NULL WHERE user_id = ? AND customer_id IN (SELECT id FROM customers WHERE user_id = ? AND is_demo = 1)',
+            [$userId, $userId]
+        );
+        $this->db->execute('DELETE FROM customers WHERE user_id = ? AND is_demo = 1', [$userId]);
+    }
+
     /**
      * @return array<int, Order>
      */

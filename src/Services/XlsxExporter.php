@@ -25,8 +25,9 @@ final class XlsxExporter
     /**
      * @param array<int, Order> $orders
      * @param array<int, array{pickup_date: string, product_name: string, unit: string, total_qty: float, order_count: int}> $kitchenRows
+     * @param array<int, array{customer: \App\Models\Customer, order_count: int, total_amount: float, last_order_date: ?string}> $customers
      */
-    public function generate(User $user, array $orders, array $kitchenRows): string
+    public function generate(User $user, array $orders, array $kitchenRows, array $customers = []): string
     {
         if (!class_exists(ZipArchive::class)) {
             throw new RuntimeException('PHP ZipArchive-extensie is vereist voor Excel-export.');
@@ -50,6 +51,12 @@ final class XlsxExporter
                 'widths' => [13, 13, 24, 38, 12, 12, 14, 14],
                 'freeze' => true,
                 'rows' => $this->buildDetailRows($orders),
+            ],
+            [
+                'name' => $this->sanitizeSheetName($this->i18n->t('xlsx.sheet_customers')),
+                'widths' => [28, 18, 30, 34, 18, 16, 18],
+                'freeze' => true,
+                'rows' => $this->buildCustomerRows($customers),
             ],
             [
                 'name' => $this->sanitizeSheetName($this->i18n->t('xlsx.sheet_info')),
@@ -202,6 +209,38 @@ final class XlsxExporter
                     $this->numCell($item->lineTotal, 2),
                 ];
             }
+        }
+
+        return $rows;
+    }
+
+    /**
+     * @param array<int, array{customer: \App\Models\Customer, order_count: int, total_amount: float, last_order_date: ?string}> $customers
+     * @return array<int, array<int, array{type: string, value: string|float|int, style: int}>>
+     */
+    private function buildCustomerRows(array $customers): array
+    {
+        $rows = [$this->makeHeaderRow([
+            $this->i18n->t('xlsx.col_customer'),
+            $this->i18n->t('xlsx.col_phone'),
+            $this->i18n->t('xlsx.col_email'),
+            $this->i18n->t('xlsx.col_address'),
+            $this->i18n->t('xlsx.col_orders_cnt'),
+            $this->i18n->t('xlsx.col_total_ordered'),
+            $this->i18n->t('xlsx.col_last_order'),
+        ])];
+
+        foreach ($customers as $row) {
+            $c = $row['customer'];
+            $rows[] = [
+                $this->strCell($c->name),
+                $this->strCell($c->phone),
+                $this->strCell($c->email),
+                $this->strCell($c->address),
+                $this->numCell($row['order_count'], 0),
+                $this->numCell($row['total_amount'], 2),
+                $this->strCell($row['last_order_date'] ?? ''),
+            ];
         }
 
         return $rows;

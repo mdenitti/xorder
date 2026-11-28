@@ -59,11 +59,13 @@ try {
 $count = static fn (string $table): int => (int) ($db->fetchOne("SELECT COUNT(*) AS cnt FROM {$table}")['cnt'] ?? 0);
 
 printf(
-    "Dummydata geladen (%s): %d zaken, %d producten, %d bestellingen, %d bestelregels.\n",
+    "Dummydata geladen (%s): %d zaken, %d producten, %d bestellingen, %d bestelregels, %d klanten, %d reviews.\n",
     $db->driver(),
     $count('users'),
     $count('products'),
     $count('orders'),
-    $count('order_items')
+    $count('order_items'),
+    $count('customers'),
+    $count('reviews')
 );
 echo "Aanmelden kan met traiteur@voorbeeld.test, slager@voorbeeld.test of bakker@voorbeeld.test (wachtwoord: xorder123).\n";

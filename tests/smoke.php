@@ -67,6 +67,25 @@ final class Http
         $this->loggedIn = true;
     }
 
+    /** Registreert een nieuw, leeg account (zonder demodata) en meldt aan. Geeft het e-mailadres terug. */
+    public function registerFresh(): string
+    {
+        $this->logout();
+        $email = 'smoke-' . bin2hex(random_bytes(4)) . '@voorbeeld.test';
+        $r = $this->post('/register', [
+            'business_name' => 'Smoke Zaak',
+            'sector' => 'traiteur',
+            'email' => $email,
+            'password' => 'smoke-pass-1',
+        ]);
+        if ($r['status'] !== 302) {
+            throw new RuntimeException('Registratie mislukt (status ' . $r['status'] . ')');
+        }
+        $this->loggedIn = true;
+
+        return $email;
+    }
+
     public function logout(): void
     {
         @file_put_contents($this->jar, '');

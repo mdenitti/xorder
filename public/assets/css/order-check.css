@@ -1,0 +1,24 @@
+/* Bestelcontrole */
+.order-check-page .order-check-muted { color: var(--ink-600); }
+.order-check-page .order-check-stats { margin-bottom: 20px; }
+.order-check-page .order-check-healthy .stat-value { color: var(--success-ink); }
+.order-check-page .order-check-problem .stat-value { color: var(--danger-ink); }
+.order-check-page .order-check-warning .stat-value { color: var(--warn-ink); }
+.order-check-page .order-check-panel { margin-bottom: 20px; }
+.order-check-page .order-check-panel h2 { margin-top: 0; }
+.order-check-page .order-check-progress { width: 100%; height: 14px; margin: 10px 0; accent-color: var(--pine-900); }
+.order-check-page .order-check-search { display: flex; gap: 10px; margin-bottom: 14px; }
+.order-check-page .order-check-search .form-control { flex: 1; }
+.order-check-page .order-check-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.order-check-page .order-check-filter {
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--ink-700, inherit);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+.order-check-page .order-check-filter.is-active { background: var(--pine-900); color: #fff; border-color: var(--pine-900); }
+.order-check-page .order-check-messages { margin: 0; padding-left: 18px; line-height: 1.6; }
+.order-check-page .order-check-empty { text-align: center; padding: 28px; color: var(--ink-600); }
+.order-check-page .order-check-rules { margin: 0; padding-left: 20px; line-height: 1.8; }

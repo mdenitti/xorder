@@ -10,6 +10,7 @@ use App\Controllers\FeatureController;
 use App\Controllers\KitchenController;
 use App\Controllers\LandingController;
 use App\Controllers\OrderController;
+use App\Controllers\OrderCheckController;
 use App\Controllers\PageController;
 use App\Controllers\PasswordController;
 use App\Controllers\TrackController;
@@ -26,6 +27,7 @@ use App\Repositories\UserRepository;
 use App\Services\AuthService;
 use App\Services\DemoSeederService;
 use App\Services\LoginThrottle;
+use App\Services\OrderHealthService;
 use App\Services\XlsxExporter;
 
 // Standaard staat de app-code naast public/. Op een server waar enkel public/ in de webroot
@@ -58,6 +60,7 @@ try {
     $products = new ProductController($app, $authService, $productRepo);
     $orders = new OrderController($app, $authService, $orderRepo, $productRepo, $customerRepo);
     $customers = new CustomerController($app, $authService, $customerRepo, $orderRepo);
+    $orderCheck = new OrderCheckController($app, $authService, $orderRepo, new OrderHealthService());
     $kitchen = new KitchenController($app, $authService, $orderRepo);
     $export = new ExportController($app, $authService, $orderRepo, $userRepo, $xlsxExporter);
     $settings = new SettingsController($app, $authService, $userRepo);
@@ -118,6 +121,8 @@ try {
     $router->get('/app/customers/:id/edit', static fn ($req, $params): Response => $customers->edit($req, $params));
     $router->post('/app/customers/:id', static fn ($req, $params): Response => $customers->update($req, $params));
     $router->post('/app/customers/:id/delete', static fn ($req, $params): Response => $customers->delete($req, $params));
+
+    $router->get('/app/order-check', static fn ($req): Response => $orderCheck->index($req));
 
     $router->get('/app/kitchen', static fn ($req): Response => $kitchen->index($req));
     $router->get('/app/export/xlsx', static fn ($req): Response => $export->exportXlsx($req));

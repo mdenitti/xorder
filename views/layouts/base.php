@@ -124,7 +124,12 @@ declare(strict_types=1);
 
 <script src="<?= $e($assetUrl('/assets/js/app.js')) ?>"></script>
 <?php foreach (($pageScripts ?? []) as $pageScript): ?>
-    <script src="<?= $e($assetUrl('/assets/js/' . $pageScript)) ?>" defer></script>
+    <?php $scriptSrc = is_array($pageScript) ? (string) $pageScript['src'] : (string) $pageScript; ?>
+    <?php if (is_array($pageScript) && !empty($pageScript['module'])): ?>
+        <script type="module" src="<?= $e($assetUrl('/assets/js/' . $scriptSrc)) ?>"></script>
+    <?php else: ?>
+        <script src="<?= $e($assetUrl('/assets/js/' . $scriptSrc)) ?>" defer></script>
+    <?php endif; ?>
 <?php endforeach; ?>
 </body>
 </html>

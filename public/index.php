@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Controllers\AuthController;
+use App\Controllers\CheeseBoardController;
 use App\Controllers\CustomerController;
 use App\Controllers\DashboardController;
 use App\Controllers\DayPlanController;
@@ -78,6 +79,7 @@ try {
     $reviewsPage = new ReviewController($app, $authService, new ReviewRepository($app->db));
     $newsletter = new NewsletterController($app, $authService, new NewsletterRepository($app->db));
     $shoppingList = new ShoppingListController($app, $authService, new ShoppingListRepository($app->db), $orderRepo, $productRepo);
+    $cheeseBoard = new CheeseBoardController($app, $authService);
     $kitchen = new KitchenController($app, $authService, $orderRepo);
     $export = new ExportController($app, $authService, $orderRepo, $userRepo, $xlsxExporter);
     $settings = new SettingsController($app, $authService, $userRepo);
@@ -139,6 +141,7 @@ try {
     $router->post('/app/customers/:id', static fn ($req, $params): Response => $customers->update($req, $params));
     $router->post('/app/customers/:id/delete', static fn ($req, $params): Response => $customers->delete($req, $params));
 
+    $router->get('/app/cheese-board', static fn ($req): Response => $cheeseBoard->index($req));
     $router->get('/app/shopping-list', static fn ($req): Response => $shoppingList->index($req));
     $router->post('/app/shopping-list', static fn ($req): Response => $shoppingList->action($req));
     $router->get('/app/newsletter', static fn ($req): Response => $newsletter->index($req));

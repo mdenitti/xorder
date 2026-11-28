@@ -1,0 +1,288 @@
+/* 3D kaasplank: alles binnen .cheese-stage zodat de rest van de app niet geraakt wordt */
+
+.cheese-stage {
+    --bg-top: #261914;
+    --bg-bottom: #110b08;
+    --panel-bg: rgba(28, 19, 15, 0.78);
+    --panel-border: rgba(245, 198, 118, 0.24);
+    --accent: #f4b942;
+    --accent-hover: #ffd06b;
+    --text-main: #fcf5eb;
+    --text-muted: #cbb8a3;
+}
+
+.cheese-stage * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.cheese-stage {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 160px);
+    min-height: 520px;
+    overflow: hidden;
+    border-radius: 18px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at 50% 42%, #3a261d 0%, var(--bg-top) 48%, var(--bg-bottom) 100%);
+    color: var(--text-main);
+}
+
+.cheese-canvas {
+    position: absolute;
+    inset: 0;
+    cursor: grab;
+}
+
+.cheese-canvas:active {
+    cursor: grabbing;
+}
+
+/* Top-left info card */
+.cheese-hud-header {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 10;
+    background: var(--panel-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--panel-border);
+    border-radius: 16px;
+    padding: 14px 18px;
+    max-width: 340px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+    pointer-events: auto;
+}
+
+.cheese-hud-title {
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff7e8;
+}
+
+.cheese-hud-subtitle {
+    margin-top: 5px;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--text-muted);
+}
+
+.cheese-status-row {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #f7dfb9;
+}
+
+.cheese-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 8px #4ade80;
+    transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cheese-status-dot.manual {
+    background: #fbbf24;
+    box-shadow: 0 0 8px #fbbf24;
+}
+
+.cheese-status-dot.paused {
+    background: #94a3b8;
+    box-shadow: none;
+}
+
+/* Toast notification when mouse peeks */
+.cheese-mouse-toast {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-16px);
+    z-index: 12;
+    background: rgba(38, 25, 18, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(244, 185, 66, 0.45);
+    border-radius: 999px;
+    padding: 9px 18px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #fff4dc;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    white-space: nowrap;
+}
+
+.cheese-mouse-toast.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Hover label on cheeses */
+.cheese-tooltip {
+    position: absolute;
+    z-index: 15;
+    pointer-events: none;
+    background: rgba(22, 14, 10, 0.88);
+    border: 1px solid rgba(244, 185, 66, 0.4);
+    color: #fff6e5;
+    padding: 6px 11px;
+    border-radius: 9px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    transform: translate(-50%, -135%);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+.cheese-tooltip.visible {
+    opacity: 1;
+}
+
+.cheese-tooltip small {
+    display: block;
+    font-weight: 400;
+    color: var(--text-muted);
+    font-size: 0.69rem;
+}
+
+/* Bottom control bar */
+.cheese-hud-controls {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    background: var(--panel-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--panel-border);
+    border-radius: 20px;
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+    max-width: calc(100vw - 24px);
+}
+
+.cheese-control-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cheese-divider {
+    width: 1px;
+    height: 26px;
+    background: rgba(255, 235, 205, 0.16);
+}
+
+.cheese-btn {
+    appearance: none;
+    border: 1px solid rgba(245, 198, 118, 0.25);
+    background: rgba(255, 244, 224, 0.07);
+    color: var(--text-main);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+}
+
+.cheese-btn:hover {
+    background: rgba(244, 185, 66, 0.2);
+    border-color: rgba(244, 185, 66, 0.55);
+}
+
+.cheese-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #23150c;
+    box-shadow: 0 2px 12px rgba(244, 185, 66, 0.35);
+}
+
+.cheese-btn-mouse {
+    background: rgba(244, 185, 66, 0.18);
+    border-color: rgba(244, 185, 66, 0.5);
+    color: #ffe29e;
+}
+
+.cheese-btn-mouse:hover {
+    background: var(--accent);
+    color: #23150c;
+}
+
+.cheese-slider-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+}
+
+.cheese-slider-wrap input[type="range"] {
+    width: 115px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.cheese-angle-readout {
+    min-width: 32px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: #ffe29e;
+    font-weight: 600;
+}
+
+.cheese-fallback-error {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    background: #1a110d;
+    color: #fff4e0;
+    z-index: 50;
+}
+
+@media (max-width: 780px) {
+    .cheese-hud-header {
+        top: 12px;
+        left: 12px;
+        right: 12px;
+        max-width: none;
+        padding: 10px 14px;
+    }
+    .cheese-divider {
+        display: none;
+    }
+    .cheese-hud-controls {
+        bottom: 12px;
+        padding: 10px 12px;
+        gap: 8px;
+    }
+}
+    

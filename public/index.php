@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Controllers\AuthController;
 use App\Controllers\CustomerController;
 use App\Controllers\DashboardController;
+use App\Controllers\DayPlanController;
 use App\Controllers\ExportController;
 use App\Controllers\FeatureController;
 use App\Controllers\KitchenController;
@@ -61,6 +62,7 @@ try {
     $orders = new OrderController($app, $authService, $orderRepo, $productRepo, $customerRepo);
     $customers = new CustomerController($app, $authService, $customerRepo, $orderRepo);
     $orderCheck = new OrderCheckController($app, $authService, $orderRepo, new OrderHealthService());
+    $dayPlan = new DayPlanController($app, $authService, $orderRepo);
     $kitchen = new KitchenController($app, $authService, $orderRepo);
     $export = new ExportController($app, $authService, $orderRepo, $userRepo, $xlsxExporter);
     $settings = new SettingsController($app, $authService, $userRepo);
@@ -122,6 +124,7 @@ try {
     $router->post('/app/customers/:id', static fn ($req, $params): Response => $customers->update($req, $params));
     $router->post('/app/customers/:id/delete', static fn ($req, $params): Response => $customers->delete($req, $params));
 
+    $router->get('/app/day-plan', static fn ($req): Response => $dayPlan->index($req));
     $router->get('/app/order-check', static fn ($req): Response => $orderCheck->index($req));
 
     $router->get('/app/kitchen', static fn ($req): Response => $kitchen->index($req));

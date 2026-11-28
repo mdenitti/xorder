@@ -372,6 +372,26 @@ final class OrderRepository
     }
 
     /**
+     * Aantal bestellingen per afhaaldag (alle statussen), oplopend op datum.
+     *
+     * @return array<string, int>
+     */
+    public function countsByPickupDate(int $userId): array
+    {
+        $rows = $this->db->fetchAll(
+            'SELECT pickup_date, COUNT(*) AS cnt FROM orders WHERE user_id = ? GROUP BY pickup_date ORDER BY pickup_date ASC',
+            [$userId]
+        );
+
+        $counts = [];
+        foreach ($rows as $row) {
+            $counts[(string) $row['pickup_date']] = (int) $row['cnt'];
+        }
+
+        return $counts;
+    }
+
+    /**
      * @param array<int, array<string, mixed>> $orderRows
      * @return array<int, Order>
      */

@@ -1,0 +1,30 @@
+/* Dagplanning */
+.day-plan-page .day-plan-sub { margin: 4px 0 0; color: var(--ink-600); font-size: 1.05rem; }
+.day-plan-page .day-plan-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.day-plan-page .day-plan-filter { padding: 18px 20px; margin-bottom: 24px; }
+.day-plan-page .day-plan-form { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; width: 100%; }
+.day-plan-page .day-plan-select { flex: 1; min-width: 280px; }
+.day-plan-page .day-plan-nav { display: flex; gap: 8px; }
+.day-plan-page .day-plan-nav button[disabled] { opacity: 0.45; cursor: not-allowed; }
+.day-plan-page .day-plan-kpis { margin-bottom: 28px; }
+.day-plan-page .day-plan-due { color: var(--danger-ink); }
+.day-plan-page .day-plan-ok { color: var(--success-ink); }
+.day-plan-page .day-plan-empty { padding: 40px; text-align: center; }
+.day-plan-page .day-plan-empty .day-plan-actions { justify-content: center; }
+.day-plan-page .day-plan-slot { padding: 0; overflow: hidden; margin-bottom: 24px; }
+.day-plan-page .day-plan-slot-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    background: #f8f6f1;
+}
+.day-plan-page .day-plan-slot-head.has-orders { background: #eef5f1; }
+.day-plan-page .day-plan-slot-head h2 { margin: 0; font-size: 1.15rem; }
+.day-plan-page .day-plan-slot-empty { margin: 0; padding: 16px 20px; color: var(--ink-600); font-style: italic; }
+.day-plan-page .day-plan-items { margin: 0; padding-left: 18px; line-height: 1.45; }
+.day-plan-page .day-plan-note { margin-top: 6px; padding: 6px 10px; background: var(--warn-bg); color: var(--warn-ink); border-radius: 6px; font-size: 0.85rem; }
+.day-plan-page .day-plan-badges { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }

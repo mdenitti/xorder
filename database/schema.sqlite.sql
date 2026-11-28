@@ -160,3 +160,30 @@ CREATE TABLE IF NOT EXISTS reviews (
 
 CREATE INDEX IF NOT EXISTS idx_reviews_user_rating ON reviews (user_id, deleted_at, rating);
 CREATE INDEX IF NOT EXISTS idx_reviews_user_created ON reviews (user_id, deleted_at, created_at);
+
+CREATE TABLE IF NOT EXISTS newsletters (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    subject TEXT NOT NULL,
+    preheader TEXT NOT NULL DEFAULT '',
+    headline TEXT NOT NULL,
+    body TEXT NOT NULL,
+    cta_label TEXT NOT NULL DEFAULT '',
+    cta_url TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_newsletters_user_updated ON newsletters (user_id, updated_at);
+
+CREATE TABLE IF NOT EXISTS mailing_recipients (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    email TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'subscribed' CHECK (status IN ('subscribed', 'unsubscribed')),
+    created_at TEXT NOT NULL,
+    UNIQUE (user_id, email),
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+);

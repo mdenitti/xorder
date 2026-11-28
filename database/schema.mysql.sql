@@ -164,3 +164,31 @@ CREATE TABLE IF NOT EXISTS `reviews` (
     KEY `idx_reviews_user_created` (`user_id`, `deleted_at`, `created_at`),
     CONSTRAINT `fk_reviews_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `newsletters` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `user_id` INT UNSIGNED NOT NULL,
+    `subject` VARCHAR(150) NOT NULL,
+    `preheader` VARCHAR(200) NOT NULL DEFAULT '',
+    `headline` VARCHAR(120) NOT NULL,
+    `body` TEXT NOT NULL,
+    `cta_label` VARCHAR(60) NOT NULL DEFAULT '',
+    `cta_url` VARCHAR(2048) NOT NULL DEFAULT '',
+    `created_at` DATETIME NOT NULL,
+    `updated_at` DATETIME NOT NULL,
+    PRIMARY KEY (`id`),
+    KEY `idx_newsletters_user_updated` (`user_id`, `updated_at`),
+    CONSTRAINT `fk_newsletters_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `mailing_recipients` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `user_id` INT UNSIGNED NOT NULL,
+    `name` VARCHAR(100) NOT NULL,
+    `email` VARCHAR(254) NOT NULL,
+    `status` VARCHAR(16) NOT NULL DEFAULT 'subscribed',
+    `created_at` DATETIME NOT NULL,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uq_mailing_recipients_user_email` (`user_id`, `email`),
+    CONSTRAINT `fk_mailing_recipients_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

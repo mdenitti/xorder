@@ -335,7 +335,7 @@ return [
 
     // Privacy page
     'privacy.title' => 'Politique de confidentialité',
-    'privacy.updated' => 'Dernière mise à jour : novembre 2026',
+    'privacy.updated' => 'Dernière mise à jour : décembre 2026',
     'privacy.intro' => 'XOrder by AssurIO est un service d\'AssurIO BV (Zonhoven, Belgique). Voici les données que nous traitons et pourquoi.',
     'privacy.s1_title' => 'Quelles données conservons-nous ?',
     'privacy.s1_body' => 'À l\'inscription : le nom de votre commerce, le type de commerce, votre adresse e-mail et un mot de passe chiffré. Vous enregistrez aussi vos produits et commandes (nom du client, téléphone, e-mail facultatif, jour de retrait et remarques). Vous restez responsable des données de vos propres clients, nous agissons comme sous-traitant.',
@@ -349,6 +349,8 @@ return [
     'privacy.s5_body' => 'Vous avez un droit d\'accès, de rectification, de suppression et de portabilité de vos données. Contactez-nous via assurio.be et nous traiterons votre demande rapidement. Vous pouvez aussi introduire une plainte auprès de l\'Autorité de protection des données (autoriteprotectiondonnees.be).',
     'privacy.s6_title' => 'Statistiques du bouton saisonnier',
     'privacy.s6_body' => 'Le bouton saisonnier sur assurio.be compte de manière anonyme combien de fois il est affiché, déplié, cliqué ou fermé. Aucune donnée personnelle, adresse IP ou cookie n\'est conservé.',
+    'privacy.s7_title' => 'Statistiques de fréquentation (Matomo)',
+    'privacy.s7_body' => 'Pour les pages publiques et les nouvelles inscriptions, nous utilisons notre installation Matomo auto-hébergée sans cookies. Seules l\'adresse IP et les informations de base du navigateur sont traitées pour mesurer l\'audience et les sources de trafic. Nous ne transmettons ni nom, ni adresse e-mail, ni données de commande, nous ne mesurons pas l\'espace de travail connecté (/app) et nous respectons le signal Do Not Track de votre navigateur.',
 
     // Cookie page
     'cookies.title' => 'Politique de cookies',

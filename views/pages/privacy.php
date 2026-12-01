@@ -13,7 +13,7 @@ declare(strict_types=1);
         <p><small><?= $e($t('privacy.updated')) ?></small></p>
         <p><?= $e($t('privacy.intro')) ?></p>
 
-        <?php foreach ([1, 2, 3, 4, 5, 6] as $i): ?>
+        <?php foreach ([1, 2, 3, 4, 5, 6, 7] as $i): ?>
             <h2><?= $e($t('privacy.s' . $i . '_title')) ?></h2>
             <p><?= $e($t('privacy.s' . $i . '_body')) ?></p>
         <?php endforeach; ?>

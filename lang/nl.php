@@ -335,7 +335,7 @@ return [
 
     // Privacy page
     'privacy.title' => 'Privacyverklaring',
-    'privacy.updated' => 'Laatst bijgewerkt: november 2026',
+    'privacy.updated' => 'Laatst bijgewerkt: december 2026',
     'privacy.intro' => 'XOrder by AssurIO is een dienst van AssurIO BV (Zonhoven, België). Hieronder lees je welke gegevens we verwerken en waarom.',
     'privacy.s1_title' => 'Welke gegevens bewaren we?',
     'privacy.s1_body' => 'Bij registratie: de naam van je zaak, het type zaak, je e-mailadres en een versleuteld wachtwoord. Daarnaast bewaar je zelf producten en bestellingen (klantnaam, telefoon, optioneel e-mail, afhaaldag en opmerkingen). Jij blijft verantwoordelijk voor de gegevens van je eigen klanten, wij treden op als verwerker.',
@@ -349,6 +349,8 @@ return [
     'privacy.s5_body' => 'Je hebt recht op inzage, correctie, verwijdering en overdraagbaarheid van je gegevens. Neem contact op via assurio.be en we handelen je vraag snel af. Je kan ook een klacht indienen bij de Gegevensbeschermingsautoriteit (gegevensbeschermingsautoriteit.be).',
     'privacy.s6_title' => 'Statistieken van de seizoensknop',
     'privacy.s6_body' => 'De seizoensknop op assurio.be telt anoniem hoe vaak ze getoond, uitgeklapt, aangeklikt of weggeklikt wordt. Er worden geen persoonsgegevens, IP-adressen of cookies bewaard.',
+    'privacy.s7_title' => 'Bezoekersstatistieken (Matomo)',
+    'privacy.s7_body' => 'Voor de publieke pagina\'s en nieuwe registraties gebruiken we onze zelf gehoste Matomo-installatie zonder cookies. Enkel het IP-adres en de basisgegevens van je browser worden verwerkt om bezoekersaantallen en verkeersbronnen te meten. We sturen geen naam, e-mailadres of bestelgegevens mee, meten de ingelogde werkruimte (/app) niet en respecteren het Do Not Track-signaal van je browser.',
 
     // Cookie page
     'cookies.title' => 'Cookiebeleid',

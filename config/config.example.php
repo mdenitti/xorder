@@ -42,4 +42,9 @@ return [
         'position' => 'bottom-right',
         'dismiss_days' => 14,
     ],
+    'matomo' => [
+        'enabled' => false,
+        'url' => '',
+        'site_id' => '',
+    ],
 ];

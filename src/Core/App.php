@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Core;
 
+use App\Services\MatomoService;
+
 /**
  * Application container holding shared services and request lifecycle helpers.
  */
@@ -17,6 +19,7 @@ final class App
     public I18n $i18n;
     public Request $request;
     public View $view;
+    public MatomoService $matomo;
 
     public function __construct(string $rootDir)
     {
@@ -53,6 +56,9 @@ final class App
             $this->session,
             $this->csrf
         );
+
+        $this->matomo = new MatomoService($this->config, $this->request, $this->session);
+        $this->view->share('matomo', $this->matomo);
 
         $featuresEnabled = (bool) $this->config->get('features.enabled', false);
         $this->view->share(

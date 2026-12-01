@@ -40,4 +40,9 @@ return [
         'position' => 'bottom-right',
         'dismiss_days' => 14,
     ],
+    'matomo' => [
+        'enabled' => true,
+        'url' => 'https://assurio.be/pulse/matomo/',
+        'site_id' => '2',
+    ],
 ];

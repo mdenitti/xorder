@@ -95,6 +95,8 @@ final class AuthController extends BaseController
             return Response::redirect($request->url($fallback));
         }
 
+        $this->app->matomo->recordConversion('Registration', '/register');
+
         $this->app->session->flash(
             'success',
             $this->app->i18n->t('auth.welcome_created', ['business' => trim($businessName)])

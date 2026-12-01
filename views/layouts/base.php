@@ -312,5 +312,23 @@ $bottomMoreActive = $moreActive
         <script src="<?= $e($assetUrl('/assets/js/' . $scriptSrc)) ?>" defer></script>
     <?php endif; ?>
 <?php endforeach; ?>
+<?php
+$matomoPayload = isset($matomo) && $matomo instanceof \App\Services\MatomoService
+    ? $matomo->viewPayload($currentPath, ($user ?? null) === null)
+    : null;
+?>
+<?php if ($matomoPayload !== null): ?>
+    <div
+        id="xorder-matomo"
+        hidden
+        data-tracker-url="<?= $e($matomoPayload['trackerUrl']) ?>"
+        data-script-url="<?= $e($matomoPayload['scriptUrl']) ?>"
+        data-site-id="<?= $e($matomoPayload['siteId']) ?>"
+        data-track-pageview="<?= $matomoPayload['trackPageView'] ? '1' : '0' ?>"
+        data-current-url="<?= $e($matomoPayload['currentUrl']) ?>"
+        data-conversions="<?= $e(json_encode($matomoPayload['conversions'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?: '[]') ?>"
+    ></div>
+    <script src="<?= $e($assetUrl('/assets/js/matomo.js')) ?>" defer></script>
+<?php endif; ?>
 </body>
 </html>

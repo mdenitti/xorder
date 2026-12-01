@@ -167,4 +167,12 @@ final class Request
     {
         return (string) ($this->server['HTTP_ACCEPT_LANGUAGE'] ?? '');
     }
+
+    public function header(string $name, string $default = ''): string
+    {
+        $key = 'HTTP_' . strtoupper(str_replace('-', '_', $name));
+        $value = $this->server[$key] ?? null;
+
+        return is_string($value) ? $value : $default;
+    }
 }

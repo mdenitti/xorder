@@ -162,7 +162,7 @@
 
 .newsletter-preview-column {
     position: sticky;
-    top: 20px;
+    top: calc(var(--header-offset, 92px) + 12px);
     min-width: 0;
 }
 
@@ -452,6 +452,7 @@
 
 .newsletter-tabs {
     display: flex;
+    flex-wrap: wrap;
     gap: 6px;
     padding-bottom: 12px;
     border-bottom: 1px solid var(--border);
@@ -657,5 +658,6 @@
 
     .newsletter-recipient-actions {
         justify-content: flex-start;
+        flex-wrap: wrap;
     }
 }

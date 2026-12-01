@@ -706,6 +706,25 @@
     .menu-kaart-titel {
         font-size: 1.8rem;
     }
+
+    .menu-icoonknop {
+        width: 38px;
+        height: 38px;
+    }
+
+    .menu-paneel,
+    .menu-podium {
+        padding: 18px 16px;
+    }
+}
+
+@media (max-width: 420px) {
+    .menu-kaart {
+        padding: 10px;
+    }
+    .menu-kaart-binnen {
+        padding: 22px 14px 18px;
+    }
 }
 
 /* ======================================================================

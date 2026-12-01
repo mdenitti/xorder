@@ -703,8 +703,30 @@
 }
 
 @media (max-width: 720px) {
+    .insights-infographic {
+        padding: 18px 16px;
+        border-radius: 14px;
+    }
+    .insights-info-panel {
+        padding: 14px;
+    }
+    .insights-filters {
+        width: 100%;
+    }
+    .insights-filter-field {
+        flex: 1 1 140px;
+        min-width: 0;
+    }
+    .insights-filter-field--submit {
+        flex: 1 1 100%;
+        padding-top: 0;
+    }
+    .insights-filter-btn {
+        width: 100%;
+    }
     .insights-trajectory {
         grid-template-columns: 1fr;
+        padding: 14px;
     }
     .insights-spark-svg {
         margin: 0 auto;
@@ -717,8 +739,15 @@
         width: 100%;
         text-align: left;
     }
-    .insights-filter-field--submit {
-        padding-top: 0;
+}
+
+@media (max-width: 400px) {
+    .insights-gauges-row {
+        gap: 8px;
+    }
+    .insights-gauge-ring {
+        width: 88px;
+        height: 88px;
     }
 }
 

@@ -1912,12 +1912,30 @@ renderer.domElement.addEventListener('pointerup', (e) => {
     }
 });
 
-window.addEventListener('resize', () => {
+function syncRendererSize() {
     const size = sizeOf();
     camera.aspect = size.w / size.h;
     camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(size.w, size.h);
-});
+}
+
+window.addEventListener('resize', syncRendererSize);
+
+// Retina / HiDPI display switch support (e.g. moving window between external and Retina screen)
+(function watchPixelRatio() {
+    let mq = null;
+    function listen() {
+        if (mq && mq.removeEventListener) mq.removeEventListener('change', onChange);
+        mq = window.matchMedia && window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
+        if (mq && mq.addEventListener) mq.addEventListener('change', onChange, { once: true });
+    }
+    function onChange() {
+        syncRendererSize();
+        listen();
+    }
+    listen();
+})();
 
 // Initial UI sync
 syncPerspectiveUI();

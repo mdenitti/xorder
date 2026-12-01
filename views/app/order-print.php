@@ -15,7 +15,7 @@ declare(strict_types=1);
 <html lang="<?= $e($locale) ?>">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title><?= $e($t('orders.print_title')) ?> <?= $e($order->orderNumber) ?></title>
     <link rel="icon" type="image/svg+xml" href="<?= $e($assetUrl('/assets/img/xorder-mark.svg')) ?>">
     <link rel="stylesheet" href="<?= $e($assetUrl('/assets/css/app.css')) ?>">

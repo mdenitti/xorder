@@ -16,7 +16,11 @@
 /* Klant kiezen in het bestelscherm */
 .customers-picker { margin-bottom: 16px; }
 .customers-picker-row { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
-.customers-picker-field { position: relative; flex: 1; min-width: 240px; }
+.customers-picker-field { position: relative; flex: 1; min-width: 0; width: 100%; }
+@media (max-width: 560px) {
+    .customers-picker-row { flex-direction: column; align-items: stretch; }
+    .customers-modal { padding: 18px; max-height: 90dvh; overflow-y: auto; }
+}
 .customers-picker-results {
     position: absolute;
     z-index: 30;

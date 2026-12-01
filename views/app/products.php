@@ -48,7 +48,7 @@ declare(strict_types=1);
         </div>
     <?php else: ?>
         <div class="table-wrap">
-            <table class="data-table">
+            <table class="data-table products-table">
                 <thead>
                     <tr>
                         <th><?= $e($t('products.name')) ?></th>

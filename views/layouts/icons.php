@@ -26,4 +26,8 @@ return [
     'cheese_board' => '<path d="M21 12.5V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8z"/><path d="M3 8l17-4a1 1 0 0 1 1 1v7.5"/><circle cx="9" cy="14" r="1.2"/><circle cx="15" cy="11.5" r="1"/>',
     // Excel: groene tegel met witte X (eigen kleuren, niet via currentColor)
     'excel' => '<rect x="2" y="2" width="20" height="20" rx="4" fill="#1d6f42" stroke="none"/><path d="M8 7.5l8 9M16 7.5l-8 9" stroke="#fff" stroke-width="2.4"/>',
+    'burger' => '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    'close' => '<path d="M6 6l12 12M18 6L6 18"/>',
+    'logout' => '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
+    'features' => '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
 ];

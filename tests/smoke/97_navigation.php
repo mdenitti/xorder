@@ -89,3 +89,19 @@ check('navigation: korte namen in de primaire balk (NL en FR)', function () use 
     assertNotContains('Liste cuisine', $fr);
     $http->get('/app?lang=nl');
 });
+
+check('navigation: mobiel hamburgermenu en vaste onderste navigatiebalk', function () use ($http): void {
+    $http->login('traiteur@voorbeeld.test', 'xorder123');
+    $loggedIn = $http->get('/app')['body'];
+    assertContains('id="mobile-nav-toggle"', $loggedIn);
+    assertContains('id="mobile-nav-drawer"', $loggedIn);
+    assertContains('class="bottom-nav no-print"', $loggedIn);
+    assertContains('class="has-bottom-nav"', $loggedIn);
+
+    $http->logout();
+    $loggedOut = $http->get('/login')['body'];
+    assertContains('id="mobile-nav-toggle"', $loggedOut);
+    assertContains('id="mobile-nav-drawer"', $loggedOut);
+    assertNotContains('class="bottom-nav', $loggedOut);
+    assertNotContains('class="has-bottom-nav"', $loggedOut);
+});

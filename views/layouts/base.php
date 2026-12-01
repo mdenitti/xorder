@@ -18,20 +18,46 @@ declare(strict_types=1);
  */
 $icons = require __DIR__ . '/icons.php';
 $icon = static fn (string $name, string $class = 'nav-icon'): string => '<svg class="' . $class . '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' . ($icons[$name] ?? '') . '</svg>';
+
+$moreItems = [
+    ['/app/day-plan', 'nav.day_plan'],
+    ['/app/order-check', 'nav.order_check'],
+    ['/app/insights', 'nav.insights'],
+    ['/app/menu', 'nav.menu'],
+    ['/app/reviews', 'nav.reviews'],
+    ['/app/newsletter', 'nav.newsletter'],
+    ['/app/shopping-list', 'nav.shopping_list'],
+    ['/app/cheese-board', 'nav.cheese_board'],
+];
+$moreActive = false;
+foreach ($moreItems as [$morePath]) {
+    if (str_starts_with($currentPath, $morePath)) {
+        $moreActive = true;
+        break;
+    }
+}
+$bottomMoreActive = $moreActive
+    || $currentPath === '/app/products'
+    || $currentPath === '/app/settings'
+    || str_starts_with($currentPath, '/features');
 ?>
 <!DOCTYPE html>
 <html lang="<?= $e($locale) ?>">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#14332b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <title><?= $e($pageTitle) ?> | <?= $e($t('brand.full')) ?></title>
     <link rel="icon" type="image/svg+xml" href="<?= $e($assetUrl('/assets/img/xorder-mark.svg')) ?>">
+    <link rel="apple-touch-icon" href="<?= $e($assetUrl('/assets/img/xorder-mark.svg')) ?>">
     <link rel="stylesheet" href="<?= $e($assetUrl('/assets/css/app.css')) ?>">
     <?php foreach (($pageStyles ?? []) as $pageStyle): ?>
         <link rel="stylesheet" href="<?= $e($assetUrl('/assets/css/' . $pageStyle)) ?>">
     <?php endforeach; ?>
 </head>
-<body>
+<body class="<?= $user !== null ? 'has-bottom-nav' : '' ?>">
 <header class="site-header no-print">
     <div class="container header-inner">
         <a href="<?= $e($url($user !== null ? '/app' : '/')) ?>" class="brand-mark">
@@ -66,25 +92,6 @@ $icon = static fn (string $name, string $class = 'nav-icon'): string => '<svg cl
                 <a class="nav-link <?= str_starts_with($currentPath, '/app/customers') ? 'is-active' : '' ?>" href="<?= $e($url('/app/customers')) ?>"><?= $icon('customers') ?><?= $e($t('nav.customers')) ?></a>
                 <a class="nav-link <?= $currentPath === '/app/kitchen' ? 'is-active' : '' ?>" href="<?= $e($url('/app/kitchen')) ?>"><?= $icon('kitchen') ?><?= $e($t('nav.kitchen')) ?></a>
                 <a class="nav-link <?= $currentPath === '/app/products' ? 'is-active' : '' ?>" href="<?= $e($url('/app/products')) ?>"><?= $icon('products') ?><?= $e($t('nav.products')) ?></a>
-                <?php
-                $moreItems = [
-                    ['/app/day-plan', 'nav.day_plan'],
-                    ['/app/order-check', 'nav.order_check'],
-                    ['/app/insights', 'nav.insights'],
-                    ['/app/menu', 'nav.menu'],
-                    ['/app/reviews', 'nav.reviews'],
-                    ['/app/newsletter', 'nav.newsletter'],
-                    ['/app/shopping-list', 'nav.shopping_list'],
-                    ['/app/cheese-board', 'nav.cheese_board'],
-                ];
-                $moreActive = false;
-                foreach ($moreItems as [$morePath]) {
-                    if (str_starts_with($currentPath, $morePath)) {
-                        $moreActive = true;
-                        break;
-                    }
-                }
-                ?>
                 <details class="nav-more">
                     <summary class="nav-link <?= $moreActive ? 'is-active' : '' ?>"><?= $icon('more') ?><?= $e($t('nav.more')) ?></summary>
                     <div class="nav-more-list">
@@ -101,7 +108,7 @@ $icon = static fn (string $name, string $class = 'nav-icon'): string => '<svg cl
         </nav>
 
         <div class="header-actions">
-            <div class="lang-switch" aria-label="Language">
+            <div class="lang-switch" aria-label="<?= $e($t('nav.language')) ?>">
                 <?php foreach ($supportedLocales as $loc): ?>
                     <a href="<?= $e($url($currentPath)) ?>?lang=<?= $e($loc) ?>" class="<?= $locale === $loc ? 'is-active' : '' ?>"><?= $e(strtoupper($loc)) ?></a>
                 <?php endforeach; ?>
@@ -115,12 +122,157 @@ $icon = static fn (string $name, string $class = 'nav-icon'): string => '<svg cl
                     <button type="submit" class="btn btn-outline btn-sm"><?= $e($t('nav.logout')) ?></button>
                 </form>
             <?php else: ?>
-                <a href="<?= $e($url('/login')) ?>" class="btn btn-outline btn-sm"><?= $e($t('nav.login')) ?></a>
-                <a href="<?= $e($url('/#registreren')) ?>" class="btn btn-primary btn-sm"><?= $e($t('nav.register')) ?></a>
+                <a href="<?= $e($url('/login')) ?>" class="btn btn-outline btn-sm header-login-btn"><?= $e($t('nav.login')) ?></a>
+                <a href="<?= $e($url('/#registreren')) ?>" class="btn btn-primary btn-sm header-register-btn"><?= $e($t('nav.register')) ?></a>
             <?php endif; ?>
+
+            <button
+                type="button"
+                class="nav-toggle"
+                id="mobile-nav-toggle"
+                data-drawer-toggle
+                aria-expanded="false"
+                aria-controls="mobile-nav-drawer"
+                aria-label="<?= $e($t('nav.menu_open')) ?>"
+            >
+                <span class="nav-toggle-bars" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </span>
+            </button>
         </div>
     </div>
 </header>
+
+<div class="mobile-nav-backdrop no-print" id="mobile-nav-backdrop" hidden></div>
+<aside
+    class="mobile-nav-drawer no-print"
+    id="mobile-nav-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="<?= $e($t('nav.drawer_aria')) ?>"
+    aria-hidden="true"
+    hidden
+>
+    <div class="mobile-drawer-head">
+        <div class="mobile-drawer-brand">
+            <img src="<?= $e($assetUrl('/assets/img/xorder-mark.svg')) ?>" alt="" width="32" height="32">
+            <div>
+                <div class="mobile-drawer-title"><?= $e($user !== null ? $user->businessName : $t('brand.name')) ?></div>
+                <div class="mobile-drawer-sub"><?= $e($t('brand.full')) ?></div>
+            </div>
+        </div>
+        <button type="button" class="mobile-drawer-close" id="mobile-nav-close" aria-label="<?= $e($t('nav.menu_close')) ?>">
+            <?= $icon('close') ?>
+        </button>
+    </div>
+
+    <div class="mobile-drawer-body">
+        <?php if ($user !== null): ?>
+            <nav class="mobile-drawer-section" aria-label="<?= $e($t('nav.drawer_aria')) ?>">
+                <a class="mobile-drawer-link <?= $currentPath === '/app' ? 'is-active' : '' ?>" href="<?= $e($url('/app')) ?>"><?= $icon('dashboard') ?><span><?= $e($t('nav.dashboard')) ?></span></a>
+                <a class="mobile-drawer-link <?= str_starts_with($currentPath, '/app/orders') ? 'is-active' : '' ?>" href="<?= $e($url('/app/orders')) ?>"><?= $icon('orders') ?><span><?= $e($t('nav.orders')) ?></span></a>
+                <a class="mobile-drawer-link <?= str_starts_with($currentPath, '/app/customers') ? 'is-active' : '' ?>" href="<?= $e($url('/app/customers')) ?>"><?= $icon('customers') ?><span><?= $e($t('nav.customers')) ?></span></a>
+                <a class="mobile-drawer-link <?= $currentPath === '/app/kitchen' ? 'is-active' : '' ?>" href="<?= $e($url('/app/kitchen')) ?>"><?= $icon('kitchen') ?><span><?= $e($t('nav.kitchen')) ?></span></a>
+                <a class="mobile-drawer-link <?= $currentPath === '/app/products' ? 'is-active' : '' ?>" href="<?= $e($url('/app/products')) ?>"><?= $icon('products') ?><span><?= $e($t('nav.products')) ?></span></a>
+            </nav>
+
+            <div class="mobile-drawer-label"><?= $e($t('nav.tools')) ?></div>
+            <nav class="mobile-drawer-grid" aria-label="<?= $e($t('nav.tools')) ?>">
+                <?php foreach ($moreItems as [$morePath, $moreKey]): ?>
+                    <a class="mobile-drawer-tile <?= str_starts_with($currentPath, $morePath) ? 'is-active' : '' ?>" href="<?= $e($url($morePath)) ?>">
+                        <?= $icon(substr($moreKey, 4)) ?>
+                        <span><?= $e($t($moreKey)) ?></span>
+                    </a>
+                <?php endforeach; ?>
+                <?php if ($featureNames !== []): ?>
+                    <a class="mobile-drawer-tile <?= str_starts_with($currentPath, '/features') ? 'is-active' : '' ?>" href="<?= $e($url('/features')) ?>">
+                        <?= $icon('features') ?>
+                        <span>Features</span>
+                    </a>
+                <?php endif; ?>
+            </nav>
+
+            <div class="mobile-drawer-label"><?= $e($t('nav.account')) ?></div>
+            <div class="mobile-drawer-section">
+                <a class="mobile-drawer-link <?= $currentPath === '/app/settings' ? 'is-active' : '' ?>" href="<?= $e($url('/app/settings')) ?>"><?= $icon('settings') ?><span><?= $e($t('nav.settings')) ?></span></a>
+                <a class="mobile-drawer-link mobile-drawer-excel" href="<?= $e($url('/app/export/xlsx')) ?>"><?= $icon('excel', 'nav-icon nav-icon-excel') ?><span><?= $e($t('nav.backup_now')) ?></span></a>
+            </div>
+
+            <div class="mobile-drawer-footer">
+                <div class="mobile-drawer-lang">
+                    <span><?= $e($t('nav.language')) ?></span>
+                    <div class="lang-switch" aria-label="<?= $e($t('nav.language')) ?>">
+                        <?php foreach ($supportedLocales as $loc): ?>
+                            <a href="<?= $e($url($currentPath)) ?>?lang=<?= $e($loc) ?>" class="<?= $locale === $loc ? 'is-active' : '' ?>"><?= $e(strtoupper($loc)) ?></a>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+                <form method="post" action="<?= $e($url('/logout')) ?>" style="margin:0;">
+                    <?= $csrfField() ?>
+                    <button type="submit" class="btn btn-outline mobile-drawer-logout">
+                        <?= $icon('logout') ?>
+                        <span><?= $e($t('nav.logout')) ?></span>
+                    </button>
+                </form>
+            </div>
+        <?php else: ?>
+            <nav class="mobile-drawer-section" aria-label="<?= $e($t('nav.drawer_aria')) ?>">
+                <a class="mobile-drawer-link" href="<?= $e($url('/#voordelen')) ?>"><?= $e($t('nav.features')) ?></a>
+                <a class="mobile-drawer-link" href="<?= $e($url('/#excel-backup')) ?>"><?= $e($t('nav.excel')) ?></a>
+                <a class="mobile-drawer-link" href="<?= $e($url('/#waarom-gratis')) ?>"><?= $e($t('nav.why_free')) ?></a>
+                <?php if ($featureNames !== []): ?>
+                    <a class="mobile-drawer-link <?= str_starts_with($currentPath, '/features') ? 'is-active' : '' ?>" href="<?= $e($url('/features')) ?>">Features</a>
+                <?php endif; ?>
+            </nav>
+
+            <div class="mobile-drawer-footer">
+                <div class="mobile-drawer-lang">
+                    <span><?= $e($t('nav.language')) ?></span>
+                    <div class="lang-switch" aria-label="<?= $e($t('nav.language')) ?>">
+                        <?php foreach ($supportedLocales as $loc): ?>
+                            <a href="<?= $e($url($currentPath)) ?>?lang=<?= $e($loc) ?>" class="<?= $locale === $loc ? 'is-active' : '' ?>"><?= $e(strtoupper($loc)) ?></a>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+                <div class="mobile-drawer-auth-actions">
+                    <a href="<?= $e($url('/login')) ?>" class="btn btn-outline"><?= $e($t('nav.login')) ?></a>
+                    <a href="<?= $e($url('/#registreren')) ?>" class="btn btn-primary"><?= $e($t('nav.register')) ?></a>
+                </div>
+            </div>
+        <?php endif; ?>
+    </div>
+</aside>
+
+<?php if ($user !== null): ?>
+    <nav class="bottom-nav no-print" aria-label="<?= $e($t('nav.bottom_aria')) ?>">
+        <a class="bottom-nav-item <?= $currentPath === '/app' ? 'is-active' : '' ?>" href="<?= $e($url('/app')) ?>">
+            <?= $icon('dashboard', 'bottom-nav-icon') ?>
+            <span class="bottom-nav-label"><?= $e($t('nav.dashboard')) ?></span>
+        </a>
+        <a class="bottom-nav-item <?= str_starts_with($currentPath, '/app/orders') ? 'is-active' : '' ?>" href="<?= $e($url('/app/orders')) ?>">
+            <?= $icon('orders', 'bottom-nav-icon') ?>
+            <span class="bottom-nav-label"><?= $e($t('nav.orders')) ?></span>
+        </a>
+        <a class="bottom-nav-item <?= str_starts_with($currentPath, '/app/customers') ? 'is-active' : '' ?>" href="<?= $e($url('/app/customers')) ?>">
+            <?= $icon('customers', 'bottom-nav-icon') ?>
+            <span class="bottom-nav-label"><?= $e($t('nav.customers')) ?></span>
+        </a>
+        <a class="bottom-nav-item <?= $currentPath === '/app/kitchen' ? 'is-active' : '' ?>" href="<?= $e($url('/app/kitchen')) ?>">
+            <?= $icon('kitchen', 'bottom-nav-icon') ?>
+            <span class="bottom-nav-label"><?= $e($t('nav.kitchen')) ?></span>
+        </a>
+        <button
+            type="button"
+            class="bottom-nav-item <?= $bottomMoreActive ? 'is-active' : '' ?>"
+            data-drawer-toggle
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+        >
+            <?= $icon('more', 'bottom-nav-icon') ?>
+            <span class="bottom-nav-label"><?= $e($t('nav.more')) ?></span>
+        </button>
+    </nav>
+<?php endif; ?>
 
 <?php if ($flashes !== []): ?>
     <div class="container flash-wrap no-print">

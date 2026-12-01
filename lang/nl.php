@@ -905,6 +905,13 @@ return [
 
     // Navigatie
     'nav.more' => 'Meer',
+    'nav.menu_open' => 'Menu openen',
+    'nav.menu_close' => 'Menu sluiten',
+    'nav.drawer_aria' => 'Hoofdmenu',
+    'nav.bottom_aria' => 'Snelle navigatie',
+    'nav.tools' => 'Extra tools',
+    'nav.account' => 'Account',
+    'nav.language' => 'Taal',
 
     // Excel klanten
     'xlsx.sheet_customers' => 'Klanten',

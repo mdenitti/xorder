@@ -17,13 +17,13 @@ declare(strict_types=1);
             <h1><?= $e($t('kitchen.title')) ?></h1>
             <p style="margin:0;color:var(--ink-600);"><?= $e($t('kitchen.subtitle')) ?></p>
         </div>
-        <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;" data-tour="kitchen-actions">
             <button type="button" data-print class="btn btn-outline"><?= $e($t('kitchen.print')) ?></button>
             <a href="<?= $e($url('/app/export/xlsx')) ?>" class="btn btn-gold"><?= $e($t('dash.backup_btn')) ?></a>
         </div>
     </div>
 
-    <form method="get" action="<?= $e($url('/app/kitchen')) ?>" class="card no-print" style="padding:16px;margin-bottom:20px;display:flex;gap:12px;align-items:end;flex-wrap:wrap;">
+    <form method="get" action="<?= $e($url('/app/kitchen')) ?>" class="card no-print" style="padding:16px;margin-bottom:20px;display:flex;gap:12px;align-items:end;flex-wrap:wrap;" data-tour="kitchen-filter">
         <div style="min-width:240px;">
             <label class="form-label" for="k-date"><?= $e($t('kitchen.filter_date')) ?></label>
             <select id="k-date" class="form-select" name="pickup_date" data-autosubmit>
@@ -41,6 +41,7 @@ declare(strict_types=1);
             <p style="margin:0;color:var(--ink-600);"><?= $e($t('kitchen.empty')) ?></p>
         </div>
     <?php else: ?>
+        <div data-tour="kitchen-list">
         <?php foreach ($grouped as $date => $rows): ?>
             <div class="card" style="margin-bottom:20px;">
                 <h2 style="margin:0 0 14px;font-size:1.2rem;color:var(--pine-900);"><?= $e($date) ?></h2>
@@ -68,5 +69,6 @@ declare(strict_types=1);
                 </div>
             </div>
         <?php endforeach; ?>
+        </div>
     <?php endif; ?>
 </div>

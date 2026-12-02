@@ -31,7 +31,7 @@ $pickupSlotVal = $isEdit ? $order->pickupSlot : ($user->timeSlots[0] ?? '10:00 -
         <a href="<?= $e($url('/app/orders')) ?>" class="btn btn-outline"><?= $e($t('orders.print_back')) ?></a>
     </div>
 
-    <div class="card customers-picker" data-customer-picker
+    <div class="card customers-picker" data-customer-picker data-tour="order-customer-picker"
          data-search-url="<?= $e($url('/app/customers/search')) ?>"
          data-quick-url="<?= $e($url('/app/customers/quick')) ?>"
          data-msg-none="<?= $e($t('customers.picker_none')) ?>"
@@ -71,7 +71,7 @@ $pickupSlotVal = $isEdit ? $order->pickupSlot : ($user->timeSlots[0] ?? '10:00 -
             </div>
         </div>
 
-        <div class="grid-4">
+        <div class="grid-4" data-tour="order-pickup-fields">
             <div class="form-group">
                 <label class="form-label" for="o-date"><?= $e($t('orders.pickup_date')) ?> *</label>
                 <input id="o-date" class="form-control" type="date" name="pickup_date" list="pickup-dates-list" required value="<?= $e($pickupDateVal) ?>">
@@ -123,6 +123,7 @@ $pickupSlotVal = $isEdit ? $order->pickupSlot : ($user->timeSlots[0] ?? '10:00 -
 
         <hr style="border:none;border-top:1px solid var(--border);margin:20px 0;">
 
+        <div data-tour="order-items">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
             <h2 style="margin:0;font-size:1.15rem;"><?= $e($t('orders.items_title')) ?></h2>
             <button type="button" id="add-order-item-btn" class="btn btn-outline btn-sm"><?= $e($t('orders.add_item')) ?></button>
@@ -180,6 +181,7 @@ $pickupSlotVal = $isEdit ? $order->pickupSlot : ($user->timeSlots[0] ?? '10:00 -
                 <?= $e($t('orders.grand_total')) ?>: <strong id="order-grand-total" style="color:var(--pine-900);">EUR 0,00</strong>
             </div>
             <button type="submit" class="btn btn-primary"><?= $e($t('orders.save_btn')) ?></button>
+        </div>
         </div>
     </form>
 </div>

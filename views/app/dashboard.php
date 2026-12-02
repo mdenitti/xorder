@@ -20,11 +20,13 @@ declare(strict_types=1);
             <h1 style="margin-top:8px;"><?= $e($user->businessName) ?></h1>
             <p style="margin:0;color:var(--ink-600);"><?= $e($t('dash.title')) ?></p>
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;" data-tour="dash-actions">
             <a href="<?= $e($url('/app/orders/new')) ?>" class="btn btn-primary"><?= $e($t('dash.new_order')) ?></a>
             <a href="<?= $e($url('/app/export/xlsx')) ?>" class="btn btn-gold"><?= $e($t('dash.backup_btn')) ?></a>
         </div>
     </div>
+
+    <?php require dirname(__DIR__) . '/onboarding/_welcome.php'; ?>
 
     <?php if ($user->hasDemoData): ?>
         <div class="alert alert-info" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
@@ -39,7 +41,7 @@ declare(strict_types=1);
         </div>
     <?php endif; ?>
 
-    <div class="grid-4" style="margin-bottom:24px;">
+    <div class="grid-4" style="margin-bottom:24px;" data-tour="dash-kpis">
         <div class="stat-card">
             <div class="stat-label"><?= $e($t('dash.stat_orders')) ?></div>
             <div class="stat-value"><?= $e($stats['active_orders']) ?></div>
@@ -59,7 +61,7 @@ declare(strict_types=1);
     </div>
 
     <div class="grid-2" style="margin-bottom:24px;">
-        <div class="card card-pine">
+        <div class="card card-pine" data-tour="dash-backup">
             <h2 style="margin-top:0;font-size:1.3rem;"><?= $e($t('dash.backup_card_title')) ?></h2>
             <p style="opacity:0.9;margin-bottom:14px;"><?= $e($t('dash.backup_card_desc')) ?></p>
             <p style="font-size:0.88rem;opacity:0.85;margin-bottom:18px;">
@@ -72,7 +74,7 @@ declare(strict_types=1);
             <a href="<?= $e($url('/app/export/xlsx')) ?>" class="btn btn-gold"><?= $e($t('dash.backup_btn')) ?></a>
         </div>
 
-        <div class="card">
+        <div class="card" data-tour="dash-upcoming">
             <h2 style="margin-top:0;font-size:1.25rem;"><?= $e($t('dash.upcoming_title')) ?></h2>
             <?php if ($stats['upcoming_dates'] === []): ?>
                 <p style="color:var(--ink-600);"><?= $e($t('dash.no_orders_yet')) ?></p>
@@ -94,7 +96,7 @@ declare(strict_types=1);
         </div>
     </div>
 
-    <div class="card">
+    <div class="card" data-tour="dash-recent">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
             <h2 style="margin:0;font-size:1.2rem;"><?= $e($t('dash.recent_orders')) ?></h2>
             <a href="<?= $e($url('/app/orders')) ?>" class="btn btn-outline btn-sm"><?= $e($t('nav.orders')) ?></a>

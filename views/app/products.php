@@ -18,7 +18,7 @@ declare(strict_types=1);
         </div>
     </div>
 
-    <div class="card" style="margin-bottom:22px;">
+    <div class="card" style="margin-bottom:22px;" data-tour="products-add">
         <h2 style="margin:0 0 14px;font-size:1.15rem;"><?= $e($t('products.add_title')) ?></h2>
         <form method="post" action="<?= $e($url('/app/products')) ?>" class="product-add-form">
             <?= $csrfField() ?>
@@ -47,7 +47,7 @@ declare(strict_types=1);
             <p style="margin:0;color:var(--ink-600);"><?= $e($t('products.empty')) ?></p>
         </div>
     <?php else: ?>
-        <div class="table-wrap">
+        <div class="table-wrap" data-tour="products-table">
             <table class="data-table products-table">
                 <thead>
                     <tr>

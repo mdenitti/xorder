@@ -40,6 +40,19 @@ $bottomMoreActive = $moreActive
     || $currentPath === '/app/products'
     || $currentPath === '/app/settings'
     || str_starts_with($currentPath, '/features');
+
+$tourPayload = ($user ?? null) !== null
+    && isset($onboarding, $request)
+    && $onboarding instanceof \App\Services\OnboardingTourService
+    && $request instanceof \App\Core\Request
+    ? $onboarding->payloadFor($user, $request)
+    : null;
+$tourStartUrl = ($user ?? null) !== null
+    && isset($onboarding, $request)
+    && $onboarding instanceof \App\Services\OnboardingTourService
+    && $request instanceof \App\Core\Request
+    ? $onboarding->startUrlFor($user, $request)
+    : null;
 ?>
 <!DOCTYPE html>
 <html lang="<?= $e($locale) ?>">
@@ -56,6 +69,10 @@ $bottomMoreActive = $moreActive
     <?php foreach (($pageStyles ?? []) as $pageStyle): ?>
         <link rel="stylesheet" href="<?= $e($assetUrl('/assets/css/' . $pageStyle)) ?>">
     <?php endforeach; ?>
+    <?php if ($tourPayload !== null): ?>
+        <link rel="stylesheet" href="<?= $e($assetUrl('/assets/vendor/driver.js/driver.css')) ?>">
+        <link rel="stylesheet" href="<?= $e($assetUrl('/assets/css/onboarding-tour.css')) ?>">
+    <?php endif; ?>
 </head>
 <body class="<?= $user !== null ? 'has-bottom-nav' : '' ?>">
 <header class="site-header no-print">
@@ -82,7 +99,7 @@ $bottomMoreActive = $moreActive
             </span>
         </a>
 
-        <nav class="main-nav">
+        <nav class="main-nav"<?= $user !== null ? ' data-tour="dash-nav"' : '' ?>>
             <?php if ($featureNames !== []): ?>
                 <a class="nav-link nav-link-features <?= str_starts_with($currentPath, '/features') ? 'is-active' : '' ?>" href="<?= $e($url('/features')) ?>">Features</a>
             <?php endif; ?>
@@ -92,12 +109,16 @@ $bottomMoreActive = $moreActive
                 <a class="nav-link <?= str_starts_with($currentPath, '/app/customers') ? 'is-active' : '' ?>" href="<?= $e($url('/app/customers')) ?>"><?= $icon('customers') ?><?= $e($t('nav.customers')) ?></a>
                 <a class="nav-link <?= $currentPath === '/app/kitchen' ? 'is-active' : '' ?>" href="<?= $e($url('/app/kitchen')) ?>"><?= $icon('kitchen') ?><?= $e($t('nav.kitchen')) ?></a>
                 <a class="nav-link <?= $currentPath === '/app/products' ? 'is-active' : '' ?>" href="<?= $e($url('/app/products')) ?>"><?= $icon('products') ?><?= $e($t('nav.products')) ?></a>
-                <details class="nav-more">
+                <details class="nav-more" data-tour="dash-more">
                     <summary class="nav-link <?= $moreActive ? 'is-active' : '' ?>"><?= $icon('more') ?><?= $e($t('nav.more')) ?></summary>
                     <div class="nav-more-list">
                         <?php foreach ($moreItems as [$morePath, $moreKey]): ?>
                             <a class="nav-more-link <?= str_starts_with($currentPath, $morePath) ? 'is-active' : '' ?>" href="<?= $e($url($morePath)) ?>"><?= $icon(substr($moreKey, 4)) ?><?= $e($t($moreKey)) ?></a>
                         <?php endforeach; ?>
+                        <?php if ($tourStartUrl !== null): ?>
+                            <div class="nav-more-divider"></div>
+                            <a class="nav-more-link" href="<?= $e($tourStartUrl) ?>" data-onb-start><?= $icon('tour') ?><?= $e($t('nav.tour')) ?></a>
+                        <?php endif; ?>
                     </div>
                 </details>
             <?php else: ?>
@@ -196,6 +217,9 @@ $bottomMoreActive = $moreActive
             <div class="mobile-drawer-section">
                 <a class="mobile-drawer-link <?= $currentPath === '/app/settings' ? 'is-active' : '' ?>" href="<?= $e($url('/app/settings')) ?>"><?= $icon('settings') ?><span><?= $e($t('nav.settings')) ?></span></a>
                 <a class="mobile-drawer-link mobile-drawer-excel" href="<?= $e($url('/app/export/xlsx')) ?>"><?= $icon('excel', 'nav-icon nav-icon-excel') ?><span><?= $e($t('nav.backup_now')) ?></span></a>
+                <?php if ($tourStartUrl !== null): ?>
+                    <a class="mobile-drawer-link" href="<?= $e($tourStartUrl) ?>" data-onb-start><?= $icon('tour') ?><span><?= $e($t('nav.tour')) ?></span></a>
+                <?php endif; ?>
             </div>
 
             <div class="mobile-drawer-footer">
@@ -342,6 +366,9 @@ $matomoPayload = isset($matomo) && $matomo instanceof \App\Services\MatomoServic
         data-conversions="<?= $e(json_encode($matomoPayload['conversions'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?: '[]') ?>"
     ></div>
     <script src="<?= $e($assetUrl('/assets/js/matomo.js')) ?>" defer></script>
+<?php endif; ?>
+<?php if ($tourPayload !== null): ?>
+    <?php require dirname(__DIR__) . '/onboarding/_bootstrap.php'; ?>
 <?php endif; ?>
 </body>
 </html>

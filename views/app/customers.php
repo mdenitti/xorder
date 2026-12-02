@@ -17,11 +17,11 @@ declare(strict_types=1);
             <h1><?= $e($t('customers.title')) ?></h1>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <a href="<?= $e($url('/app/customers/new')) ?>" class="btn btn-primary"><?= $e($t('customers.new')) ?></a>
+            <a href="<?= $e($url('/app/customers/new')) ?>" class="btn btn-primary" data-tour="customers-new"><?= $e($t('customers.new')) ?></a>
         </div>
     </div>
 
-    <form method="get" action="<?= $e($url('/app/customers')) ?>" class="card filter-bar" style="padding:16px;">
+    <form method="get" action="<?= $e($url('/app/customers')) ?>" class="card filter-bar" style="padding:16px;" data-tour="customers-search">
         <div style="flex:1;min-width:240px;">
             <label class="form-label" for="c-search"><?= $e($t('customers.search_label')) ?></label>
             <input id="c-search" class="form-control" type="search" name="q" value="<?= $e($search) ?>" placeholder="<?= $e($t('customers.search_placeholder')) ?>">
@@ -37,7 +37,7 @@ declare(strict_types=1);
             <p style="margin:0;color:var(--ink-600);"><?= $e($search !== '' ? $t('customers.no_results') : $t('customers.empty')) ?></p>
         </div>
     <?php else: ?>
-        <div class="table-wrap">
+        <div class="table-wrap" data-tour="customers-table">
             <table class="data-table">
                 <thead>
                     <tr>
@@ -53,7 +53,7 @@ declare(strict_types=1);
                     <?php foreach ($rows as $row): ?>
                         <?php $c = $row['customer']; ?>
                         <tr>
-                            <td><a href="<?= $e($url('/app/customers/' . $c->id)) ?>"><strong><?= $e($c->name) ?></strong></a></td>
+                            <td><a href="<?= $e($url('/app/customers/' . $c->id)) ?>" data-tour="customer-show-link"><strong><?= $e($c->name) ?></strong></a></td>
                             <td>
                                 <?php if ($c->phone !== ''): ?><div><?= $e($c->phone) ?></div><?php endif; ?>
                                 <?php if ($c->email !== ''): ?><div><small style="color:var(--ink-600);"><?= $e($c->email) ?></small></div><?php endif; ?>

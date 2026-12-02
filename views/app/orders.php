@@ -19,11 +19,11 @@ declare(strict_types=1);
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <a href="<?= $e($url('/app/export/xlsx')) ?>" class="btn btn-gold"><?= $e($t('dash.backup_btn')) ?></a>
-            <a href="<?= $e($url('/app/orders/new')) ?>" class="btn btn-primary"><?= $e($t('orders.new')) ?></a>
+            <a href="<?= $e($url('/app/orders/new')) ?>" class="btn btn-primary" data-tour="orders-new"><?= $e($t('orders.new')) ?></a>
         </div>
     </div>
 
-    <form method="get" action="<?= $e($url('/app/orders')) ?>" class="card filter-bar" style="padding:16px;">
+    <form method="get" action="<?= $e($url('/app/orders')) ?>" class="card filter-bar" style="padding:16px;" data-tour="orders-filters">
         <div>
             <label class="form-label" for="f-search"><?= $e($t('orders.col_customer')) ?></label>
             <input id="f-search" class="form-control" type="text" name="search" value="<?= $e($filters['search']) ?>" placeholder="<?= $e($t('orders.search_placeholder')) ?>">
@@ -66,7 +66,7 @@ declare(strict_types=1);
             <p style="margin:0;color:var(--ink-600);"><?= $e($t('dash.no_orders_yet')) ?></p>
         </div>
     <?php else: ?>
-        <div class="table-wrap">
+        <div class="table-wrap" data-tour="orders-table">
             <table class="data-table">
                 <thead>
                     <tr>
@@ -125,7 +125,7 @@ declare(strict_types=1);
                             </td>
                             <td>
                                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                                    <a href="<?= $e($url('/app/orders/' . $order->id . '/edit')) ?>" class="btn btn-outline btn-sm"><?= $e($t('orders.edit')) ?></a>
+                                    <a href="<?= $e($url('/app/orders/' . $order->id . '/edit')) ?>" class="btn btn-outline btn-sm" data-tour="order-edit-link"><?= $e($t('orders.edit')) ?></a>
                                     <a href="<?= $e($url('/app/orders/' . $order->id . '/print')) ?>" target="_blank" class="btn btn-outline btn-sm"><?= $e($t('orders.print_btn')) ?></a>
                                     <form method="post" action="<?= $e($url('/app/orders/' . $order->id . '/delete')) ?>" style="margin:0;">
                                         <?= $csrfField() ?>

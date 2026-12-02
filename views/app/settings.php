@@ -26,6 +26,7 @@ declare(strict_types=1);
     <form method="post" action="<?= $e($url('/app/settings')) ?>" class="card">
         <?= $csrfField() ?>
 
+        <div data-tour="settings-business">
         <div class="grid-2">
             <div class="form-group">
                 <label class="form-label" for="s-business"><?= $e($t('auth.business_name')) ?></label>
@@ -50,8 +51,9 @@ declare(strict_types=1);
                 <?php endforeach; ?>
             </select>
         </div>
+        </div>
 
-        <div class="grid-2">
+        <div class="grid-2" data-tour="settings-schedule">
             <div class="form-group">
                 <label class="form-label" for="s-dates"><?= $e($t('settings.pickup_dates')) ?></label>
                 <textarea id="s-dates" class="form-textarea" name="pickup_dates" rows="6"><?= $e(implode("\n", $user->pickupDates)) ?></textarea>

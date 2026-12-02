@@ -25,7 +25,7 @@ $lastDate = $orders !== [] ? $orders[0]->pickupDate : '—';
         </div>
     </div>
 
-    <div class="grid-3 customers-stats">
+    <div class="grid-3 customers-stats" data-tour="customer-stats">
         <div class="stat-card"><div class="stat-label"><?= $e($t('customers.order_count')) ?></div><div class="stat-value"><?= $e(count($orders)) ?></div></div>
         <div class="stat-card"><div class="stat-label"><?= $e($t('customers.col_total')) ?></div><div class="stat-value">€ <?= $e(number_format($totalAmount, 2, ',', '.')) ?></div></div>
         <div class="stat-card"><div class="stat-label"><?= $e($t('customers.col_last')) ?></div><div class="stat-value" style="font-size:1.2rem;"><?= $e($lastDate) ?></div></div>
@@ -42,9 +42,9 @@ $lastDate = $orders !== [] ? $orders[0]->pickupDate : '—';
 
     <h2><?= $e($t('customers.history')) ?></h2>
     <?php if ($orders === []): ?>
-        <div class="card"><p style="margin:0;color:var(--ink-600);"><?= $e($t('customers.no_orders')) ?></p></div>
+        <div class="card" data-tour="customer-history"><p style="margin:0;color:var(--ink-600);"><?= $e($t('customers.no_orders')) ?></p></div>
     <?php else: ?>
-        <div class="table-wrap">
+        <div class="table-wrap" data-tour="customer-history">
             <table class="data-table">
                 <thead>
                     <tr>

@@ -85,3 +85,4 @@ Zie [widget/README.md](widget/README.md). De bestanden staan in `public/widget/`
 - **Juridische pagina's:** `/privacy` en `/cookies` (NL/FR).
 - **Statistieken seizoensknop:** `php bin/widget-stats.php`.
 - **Engels later activeren:** kopieer `lang/en.php.example` naar `lang/en.php`, vertaal, en voeg `'en'` toe aan `supported_locales`.
+- **Interactieve rondleiding (onboarding):** nieuwe handelaars krijgen op `/app` een eenmalig welkomstpaneel met een interactieve rondleiding (Driver.js, lokaal meegeleverd) langs Overzicht, Bestellingen, Bestelling bewerken, Klanten, Klantfiche, Keuken, Assortiment en Instellingen (NL en FR). De rondleiding schakelt elke 8 seconden automatisch door naar de volgende stap (pauzeert bij hover), bewaart de voortgang per gebruiker en biedt op `/app` een hervat-dialoog als je halverwege gestopt bent. Je kan de rondleiding altijd opnieuw starten via **Meer: Rondleiding**.

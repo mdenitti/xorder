@@ -16,6 +16,7 @@ use App\Controllers\LandingController;
 use App\Controllers\OrderController;
 use App\Controllers\MenuController;
 use App\Controllers\NewsletterController;
+use App\Controllers\OnboardingController;
 use App\Controllers\OrderCheckController;
 use App\Controllers\PageController;
 use App\Controllers\PasswordController;
@@ -42,6 +43,7 @@ use App\Services\AdminAuthService;
 use App\Services\AuthService;
 use App\Services\DemoSeederService;
 use App\Services\LoginThrottle;
+use App\Services\OnboardingTourService;
 use App\Services\OrderHealthService;
 use App\Services\XlsxExporter;
 
@@ -86,6 +88,9 @@ try {
     $kitchen = new KitchenController($app, $authService, $orderRepo);
     $export = new ExportController($app, $authService, $orderRepo, $userRepo, $xlsxExporter, $customerRepo);
     $settings = new SettingsController($app, $authService, $userRepo);
+    $onboardingService = new OnboardingTourService($app->rootDir . '/config/onboarding.php', $app->i18n, $app->session);
+    $app->view->share('onboarding', $onboardingService);
+    $onboarding = new OnboardingController($app, $authService, $userRepo, $onboardingService);
     $resetService = new PasswordResetService($app->db, $userRepo, $app->i18n, $app->config);
     $throttle = new LoginThrottle($app->db);
     $auth->setThrottle($throttle);
@@ -166,6 +171,11 @@ try {
 
     $router->get('/app/settings', static fn ($req): Response => $settings->index($req));
     $router->post('/app/settings', static fn ($req): Response => $settings->update($req));
+
+    $router->get('/app/onboarding/state', static fn ($req): Response => $onboarding->state($req));
+    $router->post('/app/onboarding/progress', static fn ($req): Response => $onboarding->progress($req));
+    $router->post('/app/onboarding/complete', static fn ($req): Response => $onboarding->complete($req));
+    $router->post('/app/onboarding/dismiss', static fn ($req): Response => $onboarding->dismiss($req));
 
     // Admin / Backoffice routes (aparte /admin login + inschrijvingenbeheer)
     $router->get('/admin/login', static fn ($req): Response => $admin->showLogin($req));

@@ -109,6 +109,9 @@ final class View
         $csrfField = function (): string {
             return $this->csrf->field();
         };
+        $csrfToken = function (): string {
+            return $this->csrf->token();
+        };
         // Url naar een bestand in public/ met ?v=<wijzigingstijd>, zodat browsers na elke deploy
         // de nieuwe css/js ophalen ondanks de cache van een dag (zie public/.htaccess).
         $assetUrl = function (string $path): string {

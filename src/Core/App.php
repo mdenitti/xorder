@@ -58,6 +58,7 @@ final class App
         );
 
         $this->matomo = new MatomoService($this->config, $this->request, $this->session);
+        $this->view->share('request', $this->request);
         $this->view->share('matomo', $this->matomo);
         $this->view->share('isAdminImpersonating', $this->session->isAdminImpersonating());
         $this->view->share('adminEmail', $this->session->adminEmail());

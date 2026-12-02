@@ -222,32 +222,62 @@ final class Migrator
      */
     private function ensureColumns(): bool
     {
-        if ($this->columnExists('orders', 'customer_id')) {
-            return false;
+        $changed = false;
+
+        if (!$this->columnExists('orders', 'customer_id')) {
+            try {
+                if ($this->db->driver() === 'sqlite') {
+                    $this->db->pdo()->exec(
+                        'ALTER TABLE orders ADD COLUMN customer_id INTEGER NULL REFERENCES customers (id) ON DELETE SET NULL'
+                    );
+                    $this->db->pdo()->exec('CREATE INDEX IF NOT EXISTS idx_orders_customer ON orders (customer_id)');
+                } else {
+                    $this->db->pdo()->exec(
+                        'ALTER TABLE orders ADD COLUMN customer_id INT UNSIGNED NULL DEFAULT NULL, '
+                        . 'ADD KEY idx_orders_customer (customer_id), '
+                        . 'ADD CONSTRAINT fk_orders_customer FOREIGN KEY (customer_id) REFERENCES customers (id) ON DELETE SET NULL'
+                    );
+                }
+                $changed = true;
+            } catch (PDOException $e) {
+                // Gelijktijdig verzoek was ons voor: kolom bestaat nu en de backfill is dan al gelopen of loopt daar.
+                if (!$this->columnExists('orders', 'customer_id')) {
+                    throw $e;
+                }
+            }
         }
 
-        try {
-            if ($this->db->driver() === 'sqlite') {
-                $this->db->pdo()->exec(
-                    'ALTER TABLE orders ADD COLUMN customer_id INTEGER NULL REFERENCES customers (id) ON DELETE SET NULL'
-                );
-                $this->db->pdo()->exec('CREATE INDEX IF NOT EXISTS idx_orders_customer ON orders (customer_id)');
-            } else {
-                $this->db->pdo()->exec(
-                    'ALTER TABLE orders ADD COLUMN customer_id INT UNSIGNED NULL DEFAULT NULL, '
-                    . 'ADD KEY idx_orders_customer (customer_id), '
-                    . 'ADD CONSTRAINT fk_orders_customer FOREIGN KEY (customer_id) REFERENCES customers (id) ON DELETE SET NULL'
-                );
+        $userColumns = [
+            'is_active' => [
+                'sqlite' => 'ALTER TABLE users ADD COLUMN is_active INTEGER NOT NULL DEFAULT 1',
+                'mysql' => 'ALTER TABLE users ADD COLUMN is_active TINYINT(1) NOT NULL DEFAULT 1',
+            ],
+            'admin_notes' => [
+                'sqlite' => 'ALTER TABLE users ADD COLUMN admin_notes TEXT NULL DEFAULT NULL',
+                'mysql' => 'ALTER TABLE users ADD COLUMN admin_notes TEXT NULL DEFAULT NULL',
+            ],
+            'last_login_at' => [
+                'sqlite' => 'ALTER TABLE users ADD COLUMN last_login_at TEXT NULL DEFAULT NULL',
+                'mysql' => 'ALTER TABLE users ADD COLUMN last_login_at DATETIME NULL DEFAULT NULL',
+            ],
+        ];
+
+        $driver = $this->db->driver() === 'sqlite' ? 'sqlite' : 'mysql';
+        foreach ($userColumns as $column => $sqlByDriver) {
+            if ($this->columnExists('users', $column)) {
+                continue;
             }
-        } catch (PDOException $e) {
-            // Gelijktijdig verzoek was ons voor: kolom bestaat nu en de backfill is dan al gelopen of loopt daar.
-            if ($this->columnExists('orders', 'customer_id')) {
-                return false;
+            try {
+                $this->db->pdo()->exec($sqlByDriver[$driver]);
+                $changed = true;
+            } catch (PDOException $e) {
+                if (!$this->columnExists('users', $column)) {
+                    throw $e;
+                }
             }
-            throw $e;
         }
 
-        return true;
+        return $changed;
     }
 
     private function columnExists(string $table, string $column): bool

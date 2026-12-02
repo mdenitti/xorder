@@ -13,6 +13,9 @@ CREATE TABLE IF NOT EXISTS users (
     time_slots_json TEXT NOT NULL,
     is_founding_user INTEGER NOT NULL DEFAULT 1,
     has_demo_data INTEGER NOT NULL DEFAULT 0,
+    is_active INTEGER NOT NULL DEFAULT 1,
+    admin_notes TEXT NULL DEFAULT NULL,
+    last_login_at TEXT NULL DEFAULT NULL,
     last_backup_at TEXT NULL DEFAULT NULL,
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL

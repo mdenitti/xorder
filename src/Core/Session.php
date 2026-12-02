@@ -63,9 +63,45 @@ final class Session
 
     public function clearUser(): void
     {
-        unset($_SESSION['user_id']);
+        unset($_SESSION['user_id'], $_SESSION['admin_impersonating']);
         if (session_status() === PHP_SESSION_ACTIVE) {
             session_regenerate_id(true);
+        }
+    }
+
+    public function adminEmail(): ?string
+    {
+        $email = $_SESSION['admin_email'] ?? null;
+        return is_string($email) && $email !== '' ? $email : null;
+    }
+
+    public function setAdminEmail(string $email): void
+    {
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_regenerate_id(true);
+        }
+        $_SESSION['admin_email'] = $email;
+    }
+
+    public function clearAdmin(): void
+    {
+        unset($_SESSION['admin_email'], $_SESSION['admin_impersonating']);
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_regenerate_id(true);
+        }
+    }
+
+    public function isAdminImpersonating(): bool
+    {
+        return !empty($_SESSION['admin_impersonating']) && $this->adminEmail() !== null;
+    }
+
+    public function setAdminImpersonating(bool $impersonating): void
+    {
+        if ($impersonating) {
+            $_SESSION['admin_impersonating'] = true;
+        } else {
+            unset($_SESSION['admin_impersonating']);
         }
     }
 

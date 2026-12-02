@@ -24,6 +24,9 @@ final class User
 
     public bool $isFoundingUser;
     public bool $hasDemoData;
+    public bool $isActive;
+    public string $adminNotes;
+    public ?string $lastLoginAt;
     public ?string $lastBackupAt;
     public string $createdAt;
     public string $updatedAt;
@@ -45,7 +48,10 @@ final class User
         bool $hasDemoData,
         ?string $lastBackupAt,
         string $createdAt,
-        string $updatedAt
+        string $updatedAt,
+        bool $isActive = true,
+        string $adminNotes = '',
+        ?string $lastLoginAt = null
     ) {
         $this->id = $id;
         $this->businessName = $businessName;
@@ -57,6 +63,9 @@ final class User
         $this->timeSlots = $timeSlots;
         $this->isFoundingUser = $isFoundingUser;
         $this->hasDemoData = $hasDemoData;
+        $this->isActive = $isActive;
+        $this->adminNotes = $adminNotes;
+        $this->lastLoginAt = $lastLoginAt;
         $this->lastBackupAt = $lastBackupAt;
         $this->createdAt = $createdAt;
         $this->updatedAt = $updatedAt;
@@ -83,7 +92,10 @@ final class User
             (bool) ($row['has_demo_data'] ?? false),
             isset($row['last_backup_at']) && $row['last_backup_at'] !== '' ? (string) $row['last_backup_at'] : null,
             (string) $row['created_at'],
-            (string) $row['updated_at']
+            (string) $row['updated_at'],
+            array_key_exists('is_active', $row) ? (bool) ((int) $row['is_active']) : true,
+            (string) ($row['admin_notes'] ?? ''),
+            isset($row['last_login_at']) && $row['last_login_at'] !== '' ? (string) $row['last_login_at'] : null
         );
     }
 }

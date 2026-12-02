@@ -1789,3 +1789,19 @@ section[id] {
         border-top-width: 0.5px;
     }
 }
+
+.admin-impersonate-bar {
+    background: var(--pine-950);
+    color: #fff;
+    border-bottom: 2px solid var(--gold-500);
+    padding: 10px 0;
+    font-size: 0.9rem;
+}
+
+.admin-impersonate-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}

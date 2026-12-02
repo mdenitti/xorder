@@ -33,6 +33,7 @@ final class AuthService
     private Session $session;
     private I18n $i18n;
     private DemoSeederService $seeder;
+    private ?string $lastLoginFailure = null;
 
     public function __construct(
         UserRepository $users,
@@ -53,7 +54,18 @@ final class AuthService
             return null;
         }
 
-        return $this->users->findById($userId);
+        $user = $this->users->findById($userId);
+        if ($user === null) {
+            $this->session->clearUser();
+            return null;
+        }
+
+        if (!$user->isActive && !$this->session->isAdminImpersonating()) {
+            $this->session->clearUser();
+            return null;
+        }
+
+        return $user;
     }
 
     /**
@@ -105,6 +117,7 @@ final class AuthService
             $this->seeder->seedForUser($userId);
         }
 
+        $this->users->touchLastLogin($userId);
         $this->session->setUserId($userId);
         $this->session->set('locale', $this->i18n->locale());
 
@@ -113,6 +126,7 @@ final class AuthService
 
     public function attemptLogin(string $email, string $password): bool
     {
+        $this->lastLoginFailure = null;
         $user = $this->users->findByEmail($email);
         if ($user === null) {
             return false;
@@ -122,6 +136,13 @@ final class AuthService
             return false;
         }
 
+        if (!$user->isActive) {
+            $this->lastLoginFailure = 'blocked';
+            return false;
+        }
+
+        $this->users->touchLastLogin($user->id);
+        $this->session->setAdminImpersonating(false);
         $this->session->setUserId($user->id);
         if ($this->i18n->isSupported($user->locale)) {
             $this->i18n->setLocale($user->locale, $this->session);
@@ -130,8 +151,14 @@ final class AuthService
         return true;
     }
 
+    public function lastLoginFailure(): ?string
+    {
+        return $this->lastLoginFailure;
+    }
+
     public function logout(): void
     {
+        $this->session->setAdminImpersonating(false);
         $this->session->clearUser();
     }
 }

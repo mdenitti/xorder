@@ -56,7 +56,8 @@ final class AuthController extends BaseController
 
         $this->throttle?->hit('login', $throttleKey);
 
-        $this->app->session->flash('error', $this->app->i18n->t('auth.login_failed'));
+        $errorKey = $this->auth->lastLoginFailure() === 'blocked' ? 'auth.account_blocked' : 'auth.login_failed';
+        $this->app->session->flash('error', $this->app->i18n->t($errorKey));
         return Response::redirect($request->url('/login'));
     }
 

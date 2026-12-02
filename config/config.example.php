@@ -47,4 +47,10 @@ return [
         'url' => '',
         'site_id' => '',
     ],
+    'admin' => [
+        // Apart backoffice-account voor /admin (lokaal standaard: admin@xorder.local / admin123).
+        // Genereer voor productie een hash met: php -r "echo password_hash('jouw-sterk-wachtwoord', PASSWORD_DEFAULT), PHP_EOL;"
+        'email' => 'admin@xorder.local',
+        'password_hash' => '$2y$12$mVGbri8ht90zDmJjkmWU1et.cveEqYGRp.7B8pvjauGkAuklNT876',
+    ],
 ];

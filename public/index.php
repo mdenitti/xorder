@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Controllers\AdminController;
 use App\Controllers\AuthController;
 use App\Controllers\CheeseBoardController;
 use App\Controllers\CustomerController;
@@ -27,6 +28,7 @@ use App\Controllers\ShoppingListController;
 use App\Core\App;
 use App\Core\Response;
 use App\Core\Router;
+use App\Repositories\AdminRepository;
 use App\Repositories\CustomerRepository;
 use App\Repositories\InsightsRepository;
 use App\Repositories\MenuRepository;
@@ -36,6 +38,7 @@ use App\Repositories\ReviewRepository;
 use App\Repositories\ShoppingListRepository;
 use App\Repositories\ProductRepository;
 use App\Repositories\UserRepository;
+use App\Services\AdminAuthService;
 use App\Services\AuthService;
 use App\Services\DemoSeederService;
 use App\Services\LoginThrottle;
@@ -86,6 +89,10 @@ try {
     $resetService = new PasswordResetService($app->db, $userRepo, $app->i18n, $app->config);
     $throttle = new LoginThrottle($app->db);
     $auth->setThrottle($throttle);
+    $adminAuth = new AdminAuthService($app->config, $app->session);
+    $adminRepo = new AdminRepository($app->db);
+    $admin = new AdminController($app, $authService, $adminAuth, $adminRepo, $seeder);
+    $admin->setThrottle($throttle);
     $password = new PasswordController($app, $authService, $resetService, $throttle);
     $pages = new PageController($app, $authService);
     $tracker = new TrackController($app, $authService);
@@ -159,6 +166,24 @@ try {
 
     $router->get('/app/settings', static fn ($req): Response => $settings->index($req));
     $router->post('/app/settings', static fn ($req): Response => $settings->update($req));
+
+    // Admin / Backoffice routes (aparte /admin login + inschrijvingenbeheer)
+    $router->get('/admin/login', static fn ($req): Response => $admin->showLogin($req));
+    $router->post('/admin/login', static fn ($req): Response => $admin->login($req));
+    $router->post('/admin/logout', static fn ($req): Response => $admin->logout($req));
+    $router->get('/admin', static fn ($req): Response => $admin->index($req));
+    $router->get('/admin/export/csv', static fn ($req): Response => $admin->exportCsv($req));
+    $router->post('/admin/impersonate/stop', static fn ($req): Response => $admin->stopImpersonation($req));
+    $router->get('/admin/registrations/new', static fn ($req): Response => $admin->create($req));
+    $router->post('/admin/registrations', static fn ($req): Response => $admin->store($req));
+    $router->get('/admin/registrations/:id', static fn ($req, $params): Response => $admin->show($req, $params));
+    $router->post('/admin/registrations/:id', static fn ($req, $params): Response => $admin->update($req, $params));
+    $router->post('/admin/registrations/:id/toggle-active', static fn ($req, $params): Response => $admin->toggleActive($req, $params));
+    $router->post('/admin/registrations/:id/toggle-founding', static fn ($req, $params): Response => $admin->toggleFounding($req, $params));
+    $router->post('/admin/registrations/:id/password', static fn ($req, $params): Response => $admin->updatePassword($req, $params));
+    $router->post('/admin/registrations/:id/clear-demo', static fn ($req, $params): Response => $admin->clearDemo($req, $params));
+    $router->post('/admin/registrations/:id/impersonate', static fn ($req, $params): Response => $admin->impersonate($req, $params));
+    $router->post('/admin/registrations/:id/delete', static fn ($req, $params): Response => $admin->delete($req, $params));
 
     // Cursistfeatures: elk bestand features/<voornaam>.php wordt automatisch een pagina
     $router->get('/features', static fn ($req): Response => $features->index($req));

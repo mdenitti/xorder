@@ -45,4 +45,10 @@ return [
         'url' => 'https://assurio.be/pulse/matomo/',
         'site_id' => '2',
     ],
+    'admin' => [
+        // Backoffice-toegang op /admin. Zolang password_hash leeg is, blijft aanmelden op /admin geblokkeerd.
+        // Genereer een hash met: php -r "echo password_hash('jouw-sterk-wachtwoord', PASSWORD_DEFAULT), PHP_EOL;"
+        'email' => 'admin@assurio.be',
+        'password_hash' => '',
+    ],
 ];

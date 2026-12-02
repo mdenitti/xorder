@@ -14,6 +14,7 @@ final class LoginThrottle
 {
     private const LIMITS = [
         'login' => ['max' => 8, 'window' => 900],
+        'admin_login' => ['max' => 6, 'window' => 900],
         'forgot' => ['max' => 5, 'window' => 3600],
     ];
 

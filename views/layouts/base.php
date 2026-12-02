@@ -274,6 +274,18 @@ $bottomMoreActive = $moreActive
     </nav>
 <?php endif; ?>
 
+<?php if (!empty($isAdminImpersonating) && $user !== null): ?>
+    <div class="admin-impersonate-bar no-print">
+        <div class="container admin-impersonate-inner">
+            <span><?= $e($t('admin.impersonate_banner', ['business' => $user->businessName])) ?></span>
+            <form method="post" action="<?= $e($url('/admin/impersonate/stop')) ?>" style="margin:0;">
+                <?= $csrfField() ?>
+                <button type="submit" class="btn btn-gold btn-sm"><?= $e($t('admin.impersonate_return')) ?></button>
+            </form>
+        </div>
+    </div>
+<?php endif; ?>
+
 <?php if ($flashes !== []): ?>
     <div class="container flash-wrap no-print">
         <?php foreach ($flashes as $flash): ?>
@@ -298,6 +310,7 @@ $bottomMoreActive = $moreActive
             <a href="<?= $e($url('/privacy')) ?>"><?= $e($t('footer.privacy')) ?></a>
             <a href="<?= $e($url('/cookies')) ?>"><?= $e($t('footer.cookies')) ?></a>
             <a href="<?= $e($url('/')) ?>"><?= $e($t('nav.back_to_site')) ?></a>
+            <a href="<?= $e($url('/admin')) ?>"><?= $e($t('footer.admin')) ?></a>
             <span><?= $e($t('footer.rights')) ?></span>
         </div>
     </div>

@@ -113,4 +113,12 @@ final class UserRepository
             [$hasDemoData ? 1 : 0, date('Y-m-d H:i:s'), $userId]
         );
     }
+
+    public function touchLastLogin(int $userId): void
+    {
+        $this->db->execute(
+            'UPDATE users SET last_login_at = ? WHERE id = ?',
+            [date('Y-m-d H:i:s'), $userId]
+        );
+    }
 }

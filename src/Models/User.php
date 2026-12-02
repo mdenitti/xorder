@@ -28,6 +28,10 @@ final class User
     public string $adminNotes;
     public ?string $lastLoginAt;
     public ?string $lastBackupAt;
+    public ?string $onboardingTour;
+    public ?int $onboardingLastStep;
+    public ?string $onboardingCompletedAt;
+    public ?string $onboardingDismissedAt;
     public string $createdAt;
     public string $updatedAt;
 
@@ -51,7 +55,11 @@ final class User
         string $updatedAt,
         bool $isActive = true,
         string $adminNotes = '',
-        ?string $lastLoginAt = null
+        ?string $lastLoginAt = null,
+        ?string $onboardingTour = null,
+        ?int $onboardingLastStep = null,
+        ?string $onboardingCompletedAt = null,
+        ?string $onboardingDismissedAt = null
     ) {
         $this->id = $id;
         $this->businessName = $businessName;
@@ -67,6 +75,10 @@ final class User
         $this->adminNotes = $adminNotes;
         $this->lastLoginAt = $lastLoginAt;
         $this->lastBackupAt = $lastBackupAt;
+        $this->onboardingTour = $onboardingTour;
+        $this->onboardingLastStep = $onboardingLastStep;
+        $this->onboardingCompletedAt = $onboardingCompletedAt;
+        $this->onboardingDismissedAt = $onboardingDismissedAt;
         $this->createdAt = $createdAt;
         $this->updatedAt = $updatedAt;
     }
@@ -78,6 +90,7 @@ final class User
     {
         $dates = json_decode((string) ($row['pickup_dates_json'] ?? '[]'), true);
         $slots = json_decode((string) ($row['time_slots_json'] ?? '[]'), true);
+        $rawLastStep = $row['onboarding_last_step'] ?? null;
 
         return new self(
             (int) $row['id'],
@@ -95,7 +108,11 @@ final class User
             (string) $row['updated_at'],
             array_key_exists('is_active', $row) ? (bool) ((int) $row['is_active']) : true,
             (string) ($row['admin_notes'] ?? ''),
-            isset($row['last_login_at']) && $row['last_login_at'] !== '' ? (string) $row['last_login_at'] : null
+            isset($row['last_login_at']) && $row['last_login_at'] !== '' ? (string) $row['last_login_at'] : null,
+            isset($row['onboarding_tour']) && $row['onboarding_tour'] !== '' ? (string) $row['onboarding_tour'] : null,
+            $rawLastStep !== null && $rawLastStep !== '' ? (int) $rawLastStep : null,
+            isset($row['onboarding_completed_at']) && $row['onboarding_completed_at'] !== '' ? (string) $row['onboarding_completed_at'] : null,
+            isset($row['onboarding_dismissed_at']) && $row['onboarding_dismissed_at'] !== '' ? (string) $row['onboarding_dismissed_at'] : null
         );
     }
 }

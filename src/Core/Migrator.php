@@ -260,6 +260,22 @@ final class Migrator
                 'sqlite' => 'ALTER TABLE users ADD COLUMN last_login_at TEXT NULL DEFAULT NULL',
                 'mysql' => 'ALTER TABLE users ADD COLUMN last_login_at DATETIME NULL DEFAULT NULL',
             ],
+            'onboarding_tour' => [
+                'sqlite' => 'ALTER TABLE users ADD COLUMN onboarding_tour TEXT NULL DEFAULT NULL',
+                'mysql' => 'ALTER TABLE users ADD COLUMN onboarding_tour VARCHAR(64) NULL DEFAULT NULL',
+            ],
+            'onboarding_last_step' => [
+                'sqlite' => 'ALTER TABLE users ADD COLUMN onboarding_last_step INTEGER NULL DEFAULT NULL',
+                'mysql' => 'ALTER TABLE users ADD COLUMN onboarding_last_step INT NULL DEFAULT NULL',
+            ],
+            'onboarding_completed_at' => [
+                'sqlite' => 'ALTER TABLE users ADD COLUMN onboarding_completed_at TEXT NULL DEFAULT NULL',
+                'mysql' => 'ALTER TABLE users ADD COLUMN onboarding_completed_at DATETIME NULL DEFAULT NULL',
+            ],
+            'onboarding_dismissed_at' => [
+                'sqlite' => 'ALTER TABLE users ADD COLUMN onboarding_dismissed_at TEXT NULL DEFAULT NULL',
+                'mysql' => 'ALTER TABLE users ADD COLUMN onboarding_dismissed_at DATETIME NULL DEFAULT NULL',
+            ],
         ];
 
         $driver = $this->db->driver() === 'sqlite' ? 'sqlite' : 'mysql';

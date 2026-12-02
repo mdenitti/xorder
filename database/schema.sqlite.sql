@@ -17,6 +17,10 @@ CREATE TABLE IF NOT EXISTS users (
     admin_notes TEXT NULL DEFAULT NULL,
     last_login_at TEXT NULL DEFAULT NULL,
     last_backup_at TEXT NULL DEFAULT NULL,
+    onboarding_tour TEXT NULL DEFAULT NULL,
+    onboarding_last_step INTEGER NULL DEFAULT NULL,
+    onboarding_completed_at TEXT NULL DEFAULT NULL,
+    onboarding_dismissed_at TEXT NULL DEFAULT NULL,
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL
 );

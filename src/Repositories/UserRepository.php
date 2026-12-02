@@ -121,4 +121,29 @@ final class UserRepository
             [date('Y-m-d H:i:s'), $userId]
         );
     }
+
+    public function saveOnboardingProgress(int $userId, string $tourKey, int $step): void
+    {
+        $this->db->execute(
+            'UPDATE users SET onboarding_tour = ?, onboarding_last_step = ? WHERE id = ?',
+            [$tourKey, $step, $userId]
+        );
+    }
+
+    public function markOnboardingCompleted(int $userId, string $tourKey, int $lastStep): void
+    {
+        $now = date('Y-m-d H:i:s');
+        $this->db->execute(
+            'UPDATE users SET onboarding_tour = ?, onboarding_last_step = ?, onboarding_completed_at = ? WHERE id = ?',
+            [$tourKey, $lastStep, $now, $userId]
+        );
+    }
+
+    public function markOnboardingDismissed(int $userId): void
+    {
+        $this->db->execute(
+            'UPDATE users SET onboarding_dismissed_at = ? WHERE id = ?',
+            [date('Y-m-d H:i:s'), $userId]
+        );
+    }
 }

@@ -136,6 +136,9 @@ $tourStartUrl = ($user ?? null) !== null
             </div>
 
             <?php if ($user !== null): ?>
+                <?php if ($tourStartUrl !== null): ?>
+                    <a class="nav-link nav-icon-only" href="<?= $e($tourStartUrl) ?>" data-onb-start aria-label="<?= $e($t('nav.tour')) ?>" title="<?= $e($t('nav.tour')) ?>"><?= $icon('tour') ?></a>
+                <?php endif; ?>
                 <a class="nav-link nav-icon-only <?= $currentPath === '/app/settings' ? 'is-active' : '' ?>" href="<?= $e($url('/app/settings')) ?>" aria-label="<?= $e($t('nav.settings')) ?>" title="<?= $e($t('nav.settings')) ?>"><?= $icon('settings') ?></a>
                 <a href="<?= $e($url('/app/export/xlsx')) ?>" class="btn btn-excel btn-sm" aria-label="<?= $e($t('nav.backup_now')) ?>" title="<?= $e($t('nav.backup_now')) ?>"><?= $icon('excel', 'nav-icon nav-icon-excel') ?></a>
                 <form method="post" action="<?= $e($url('/logout')) ?>" style="margin:0;">
